@@ -67,7 +67,7 @@ The report reads `results/`, never the database, so CI can build it without priv
 - `make setup`: install everything from a clean clone
 - `make check`: ruff, then pytest. Must pass before every commit
 - `make import`: build the local database from the CSV and print the import report
-- `make analyze`: write `results/` from the database (not built yet, milestone 3)
+- `make analyze`: write `results/` from the database
 - `make report`: build the site from `results/` (not built yet, milestone 4)
 
 ## Analysis rules
