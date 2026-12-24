@@ -1,0 +1,26 @@
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fail if a data file was committed
+        run: |
+          if git ls-files | grep -Ei '^data/|\.(csv|xlsx|db|sqlite3?)$'; then
+            echo "Data files must stay on Brandon's computer." >&2
+            exit 1
+          fi
+      - run: make setup
+      - run: make check
