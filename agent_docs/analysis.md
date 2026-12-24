@@ -23,7 +23,19 @@ Data starts January 15, 2024 and ends December 22, 2026, so neither end year is 
 | New customers | 33 | 32 | 33 |
 | Top 10 share | 82% | 59% | 55% |
 
-Jobs fell in 2025 and recovered, while the customer base widened every year. The data can't explain the 2025 dip. Ask Brandon.
+Jobs fell in 2025 and recovered, while the customer base widened every year.
+
+**What the data shows about 2025:** the drop came from existing customers, not from a lack of new ones.
+
+- New customers held steady: 33, 32 and 33 a year.
+- Only 13 of the 33 customers from 2024 came back in 2025.
+- The 10 busiest customers of 2024 went from 186 jobs that year to 56 in 2025. That is a fall of 130, more than the whole drop of 76.
+- Jobs per active customer went from 6.9 to 3.4, then back up to 4.6 in 2026.
+- The slowdown started before 2025: 71 jobs in the second quarter of 2024, then 35 in the third.
+
+**Brandon's explanation:** the clamps on his stringing machine were failing, and he was focused on other things. Present this as the owner's account, not as something the data proves. The data has no record of machine problems or of jobs turned away.
+
+**Still to ask Brandon:** when the clamp problem started and when it was fixed. If the dates are known, mark them on the jobs-over-time chart. Treat 2025 as an unusual year when discussing trends or forecasts.
 
 ## 2. What should the business stock?
 
@@ -61,8 +73,8 @@ Output: a jobs-per-month range to plan around, which feeds question 2.
 
 1. The answer: three sentences and one chart
 2. The four findings, one section each
-3. Recommendations: what to stock, when to follow up, what to start recording
+3. Recommendations: what to stock, when to follow up, how to keep regulars, what to start recording
 4. Limits: no prices, no drop-off dates, one business, small groups
 5. Methods page: data cleaning, definitions, tests, link to the code
 
-Recommend recording drop-off date, pickup date and price from now on, because those would answer the questions this data can't.
+Recommend recording drop-off date, pickup date, price, machine downtime and jobs turned away from now on, because those would answer the questions this data can't.
