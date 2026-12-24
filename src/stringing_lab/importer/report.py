@@ -4,14 +4,12 @@ import sqlite3
 from itertools import groupby
 
 from stringing_lab.db import queries
-from stringing_lab.importer.load import ImportResult
-from stringing_lab.importer.parse import Issue
+from stringing_lab.importer.parse import Issue, ParsedFile
 
 
-def format_report(conn: sqlite3.Connection, result: ImportResult) -> str:
-    parsed = result.parsed
+def format_report(conn: sqlite3.Connection, parsed: ParsedFile) -> str:
     totals = queries.job_totals(conn)
-    rejected = sum(issue.outcome == "rejected" for issue in result.issues)
+    rejected = sum(issue.outcome == "rejected" for issue in parsed.issues)
     years = queries.jobs_per_year(conn)
     used = set(queries.job_numbers(conn))
     unused = sorted(set(range(1, max(used, default=0) + 1)) - used)
@@ -21,11 +19,7 @@ def format_report(conn: sqlite3.Connection, result: ImportResult) -> str:
         total("Data rows", parsed.rows),
         total("Filler rows skipped", parsed.filler_rows),
         total("Real jobs", parsed.rows - parsed.filler_rows),
-        "",
-        "This import",
-        total("Added", result.added),
-        total("Already saved", result.already_saved),
-        total("Rejected", rejected),
+        total("Rejected jobs", rejected),
         "",
         "Database",
         total("Jobs", totals["jobs"]),
@@ -41,7 +35,7 @@ def format_report(conn: sqlite3.Connection, result: ImportResult) -> str:
         total("Picked up", totals["picked_up"]),
         total("Unpaid", totals["unpaid"]),
         "",
-        *format_issues(result.issues),
+        *format_issues(parsed.issues),
     ]
     return "\n".join(lines)
 
