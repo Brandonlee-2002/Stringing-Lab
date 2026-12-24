@@ -6,7 +6,7 @@ from contextlib import closing
 from pathlib import Path
 
 from stringing_lab.db import connect
-from stringing_lab.importer.load import import_file
+from stringing_lab.importer.load import build_database
 from stringing_lab.importer.report import format_report
 
 
@@ -20,13 +20,14 @@ def main() -> int:
         print(f"No spreadsheet found at {args.csv}. Export it there first.", file=sys.stderr)
         return 1
 
+    try:
+        parsed = build_database(args.csv, args.db)
+    except ValueError as error:
+        print(f"Import failed. The database was not changed. {error}", file=sys.stderr)
+        return 1
+
     with closing(connect(args.db)) as conn:
-        try:
-            result = import_file(conn, args.csv)
-        except ValueError as error:
-            print(f"Import failed, nothing was saved. {error}", file=sys.stderr)
-            return 1
-        print(format_report(conn, result))
+        print(format_report(conn, parsed))
     return 0
 
 

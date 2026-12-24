@@ -20,7 +20,6 @@ def insert(conn):
             "tension": 26,
             "status": "strung",
             "strung_on": "2024-01-05",
-            "picked_up_on": None,
             "is_paid": 0,
         } | changes
         columns = ", ".join(job)
@@ -43,7 +42,6 @@ def test_valid_job_is_accepted(insert):
         {"strung_on": "1/5/2024"},
         {"strung_on": None},
         {"status": "received"},
-        {"picked_up_on": "2024-01-06"},
         {"tension": 0},
         {"tension": "tight"},
         {"is_paid": 2},

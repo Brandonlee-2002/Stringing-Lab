@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "stringing-lab"
 version = "0.1.0"
-description = "A job tracker for a badminton stringing business"
+description = "A data analysis of a badminton stringing business"
 requires-python = ">=3.12"
 dependencies = []
 

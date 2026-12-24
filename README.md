@@ -1,8 +1,15 @@
 # Stringing-Lab
 
-A job tracker for a badminton stringing business. It replaces a spreadsheet that let bad dates, duplicate job numbers and inconsistent product names build up. Here, those mistakes are either refused or reported.
+What should a badminton stringing business stock next, and how much does it still depend on a few regulars?
 
-**Status:** the database and spreadsheet importer work. The job board, customer pages, insights and public demo come next.
+This project turns a messy spreadsheet of real stringing jobs into a clean database, answers four questions about the business, and will publish the findings as a short report:
+
+1. How has the business changed?
+2. What should it stock?
+3. Do new customers come back?
+4. How predictable is demand?
+
+**Status:** the import is done. The analysis and report come next.
 
 ## Set up
 
@@ -17,7 +24,7 @@ make check
 
 ## Import
 
-`make import` reads `data/stringing-data.csv`, builds `data/stringing.db`, and prints what was added, corrected, warned about and rejected. Running it again adds nothing.
+`make import` builds `data/stringing.db` from `data/stringing-data.csv` and prints what was corrected, warned about and rejected. Each run rebuilds the database, so it always matches the spreadsheet.
 
 The real spreadsheet contains customer names, so it is not in this repo and neither is the database.
 
@@ -26,8 +33,8 @@ The real spreadsheet contains customer names, so it is not in this repo and neit
 - `src/stringing_lab/importer/`: reads the CSV and applies the correction rules
 - `src/stringing_lab/db/`: tables and SQL
 - `docs/DECISIONS.md`: why it is built this way
-- `agent_docs/`: the data rules and design notes given to the AI assistant
+- `agent_docs/`: the data rules and analysis plan given to the AI assistant
 
 ## How AI was used
 
-Claude Code wrote code from Brandon's written rules, scope and design notes.
+Claude Code wrote code from Brandon's written rules, scope and analysis plan.
