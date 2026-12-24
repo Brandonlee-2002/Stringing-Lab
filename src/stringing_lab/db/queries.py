@@ -1,21 +1,6 @@
-"""Every SQL statement the importer uses. Values are always passed as parameters."""
+"""Every SQL statement in the project. Values are always passed as parameters."""
 
 import sqlite3
-
-
-def find_job(conn: sqlite3.Connection, job_number: int) -> sqlite3.Row | None:
-    return conn.execute(
-        """
-        SELECT customers.name AS customer, rackets.name AS racket, strings.name AS string,
-               jobs.tension, jobs.status, jobs.strung_on, jobs.is_paid
-        FROM jobs
-        JOIN customers ON customers.id = jobs.customer_id
-        JOIN rackets ON rackets.id = jobs.racket_id
-        JOIN strings ON strings.id = jobs.string_id
-        WHERE jobs.job_number = ?
-        """,
-        (job_number,),
-    ).fetchone()
 
 
 def customer_id(conn: sqlite3.Connection, name: str) -> int:
@@ -68,10 +53,6 @@ def insert_job(
             is_paid,
         ),
     )
-
-
-def clear_import_issues(conn: sqlite3.Connection) -> None:
-    conn.execute("DELETE FROM import_issues")
 
 
 def insert_import_issue(
