@@ -1,18 +1,19 @@
 ---
 name: verify
-description: Check a Stringing-Lab change by running the app and trying to break it. Use before calling any change to the app, importer or styling done, but not for docs-only edits.
+description: Check a Stringing-Lab change by running the pipeline and looking at the real output. Use before calling any importer, analysis, chart or report work done, but not for edits to notes or docs alone.
 ---
 
-Passing tests don't count as verification. Run the real thing.
+Passing tests don't count as verification. Look at the real output.
 
 1. Run `make check`. Stop and fix anything that fails.
-2. **Importer or schema changes:** run `make import` twice. Totals must match `agent_docs/data.md`, and the second run must add nothing. Report counts only, never customer names.
-3. **App changes:** run `make demo` and use a browser, never the real database.
-   - Add a job, move it to strung, then to picked up, and mark it paid.
-   - Open a customer and check that the history and usual setup match the jobs shown.
-   - Open every page at 1440px and 390px wide. Look for overflow, overlap, misalignment, missing images and console errors.
-   - Try to break what changed: empty fields, a very long name, 2/29 in a non-leap year, a tension of 0, submitting twice, refreshing after submit.
-4. If you find a problem, look for it on every other page, fix them all, and start again from step 1.
-5. **Before a push:** run `git status` and `git diff --cached --stat`. Nothing from `data/` and no database file may be included.
+2. **Importer or schema changes:** run `make import` twice. Totals must match `agent_docs/data.md` both times. Report counts only, never customer names.
+3. **Analysis changes:** run `make analyze`, then recompute one headline number per question a second way, such as plain SQL. Compare with `agent_docs/analysis.md` and explain any difference. Check whether removing the busiest customer changes the finding.
+4. **Chart or report changes:** run `make report` and open every page in a browser at 1440px and 390px wide.
+   - Look for overflow, overlap, clipped labels, missing charts, broken links and console errors.
+   - Check that each chart title is true of the chart below it.
+   - Check that the numbers in the text match the charts.
+5. **Privacy:** search `results/` and the built site for every customer name in the local database, and report only how many matched. It must be 0. No published group may have fewer than 5 customers.
+6. If you find a problem, look for it everywhere else, fix all of it, and start again from step 1.
+7. **Before a push:** run `git diff --cached --stat`. Nothing from `data/` may be included. After publishing, open the live site and check it too.
 
 Finish by saying what you ran, what you saw, and what you couldn't check. If a command doesn't exist yet, say so instead of skipping the step quietly.

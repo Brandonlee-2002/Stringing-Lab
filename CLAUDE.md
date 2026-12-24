@@ -1,109 +1,111 @@
 # Stringing-Lab
 
-A job tracker for Brandon's badminton stringing business. It replaces a spreadsheet of 647 real jobs (January 2024 to December 2026) with a validated database, a small web app and a few useful insights.
+A data analysis of Brandon's badminton stringing business: 647 real jobs from 98 customers, January 2024 to December 2026. It turns a messy spreadsheet into a clean database, answers four business questions, and publishes the findings as a short report.
 
-**Audience:** interviewers and engineers reading the repo for software engineering roles. They may give it five minutes, then ask "why did you do it this way?" Optimize for clear, correct code that Brandon can explain, not for feature count.
+**Main question:** what should the business stock next, and how much does it still depend on a few regulars?
 
-**The story:** the spreadsheet let bad dates, duplicate job numbers and inconsistent product names build up. This system makes those mistakes impossible or visible.
+**Audience:** hiring managers and analysts. Many will read only the first screen, so lead with the answer. Others will check the method, so every number must be traceable to code.
 
-**Not this project:** Brandon's separate Stringing-Analysis repo already has the descriptive dashboard, outlier flags and tension-prediction model. Don't rebuild them here.
+**Not this project:** Brandon's Stringing-Analysis repo is an interactive dashboard with outlier flags and a tension-prediction model. This one makes an argument and ends in recommendations. Don't rebuild the dashboard here.
 
 ## Privacy: read before touching data or git
 
 `data/stringing-data.csv` holds real customer names. This repo is meant to be public.
 
-- Never commit the raw CSV or a database built from it. `.gitignore` must cover both before the first `git add`.
-- Never put a real name in code, tests, fixtures, docs, screenshots, logs, commits or PRs.
-- Tests, screenshots and the public demo use generated customers only.
-- Don't import, parse or display the Notes column. It is Brandon's private record and contains names.
-- Don't import the Gender column. Nothing here needs it.
-- The app on real data runs only on Brandon's computer, bound to `127.0.0.1`. Only the demo is deployed.
+- Never commit the raw CSV or a database built from it. Leave the data check in CI on.
+- Never put a real name in code, tests, results, charts, docs, logs, commits or pull requests.
+- Publish grouped results only: no row per customer or per job, even with names replaced by IDs. People in a small badminton community can be recognized by their racket.
+- Don't publish a figure about a group of fewer than 5 customers. Combine it into "Other".
+- Don't import the Notes or Gender columns.
 
 ## Read when relevant
 
-- `agent_docs/data.md`: columns, known data problems, expected totals. Read before importer, schema or metric work.
-- `agent_docs/architecture.md`: tables, job statuses, metric definitions. Read before schema, services or insights work.
+- `agent_docs/data.md`: columns, import rules, expected totals. Read before importer or schema work.
+- `agent_docs/analysis.md`: the four questions, metric definitions, methods and early findings. Read before any analysis, chart or report work.
 
-## Scope for v1
+## Scope
 
-1. **Import:** load the CSV into SQLite. Every row is imported, corrected by a documented rule, or reported with a reason. Nothing is dropped silently.
-2. **Job board:** add a job and move it through received, strung and picked up, with paid tracked separately.
-3. **Customers:** job history, usual racket, string and tension, and time between visits.
-4. **Insights:** who may be due for a restring, and string usage for reordering.
-5. **Demo mode:** the full app running on generated data.
+1. **Import:** done. CSV to a validated SQLite database, with every correction reported.
+2. **Analysis:** one module for each of the four questions, with tested calculations.
+3. **Report:** one published page with findings, charts, recommendations and limits, plus a methods page.
 
-Out of scope unless Brandon asks: customer logins, online payments, prepaid balances, text messages, machine learning.
+Out of scope unless Brandon asks: a job board or any app for running the business, logins, payments, live dashboards, and machine learning beyond the simple forecasts in `analysis.md`.
 
 ## Milestones
 
-Work in this order. Each one ends with a merged pull request and a working repo.
+Work in this order. Each one ends with a merged pull request.
 
-1. **Foundation and import.** `.gitignore`, project setup, schema, importer, CI. Done when `make import` matches every total in `agent_docs/data.md`, and running it twice adds nothing.
-2. **Job board.** Done when Brandon can log a real job and take it to picked up and paid without opening the spreadsheet.
-3. **Customers and insights.** Done when each number on screen has a test against a small hand-worked example.
-4. **Demo and deploy.** Generated data, public demo, screenshots. Done when a stranger can try every feature on a phone and no real data is on the server.
-5. **Interview polish.** README, decisions, cleanup. Done when the "Done means" list below is true.
+1. **Import.** Done.
+2. **Refocus.** Update the README and project description to match this file. Make `make import` rebuild the database from the CSV, since the spreadsheet is now the main record, and update that entry in `docs/DECISIONS.md`.
+3. **Analysis.** Done when all four questions have results in `results/`, and each metric has a test against a small hand-worked example.
+4. **Report.** Done when the published page passes the `verify` skill on a phone and a laptop.
+5. **Polish.** Done when the "Done means" list below is true.
 
 ## Stack
 
-Python 3.12, Flask with Jinja templates, SQLite, pytest, ruff, GitHub Actions. Write SQL by hand, with parameters and no ORM. Ask before adding a runtime dependency, and say what it replaces.
+Python 3.12, SQLite, pandas, matplotlib, Quarto, pytest, ruff, GitHub Actions and GitHub Pages. Use SQL to join, filter and group. Use pandas for what SQL does awkwardly, such as gaps between visits. Ask before adding another dependency.
 
 ## Structure
 
 ```
 src/stringing_lab/
   importer/   CSV parsing, validation, corrections
-  db/         schema.sql, migrations, queries
-  services/   business rules: job status, customer history, restring flags
-  web/        routes and templates, no business logic or SQL
+  db/         schema.sql and all SQL
+  analysis/   one module per question, returns tables, draws nothing
+  charts.py   shared chart style and chart functions
+results/      grouped results as JSON, safe to publish, committed
+report/       Quarto pages that read only from results/
 tests/        mirrors src/
 data/         local only, never committed
-agent_docs/   detail for agents
-docs/         DECISIONS.md, screenshots of demo data
+docs/         DECISIONS.md
 ```
 
-## Commands
+The report reads `results/`, never the database, so CI can build it without private data. Results are JSON so that the ban on committing CSV files needs no exceptions.
 
-Keep this list accurate.
+## Commands
 
 - `make setup`: install everything from a clean clone
 - `make check`: ruff, then pytest. Must pass before every commit
 - `make import`: build the local database from the CSV and print the import report
-- `make run`: start the app on the local database (not built yet, milestone 2)
-- `make demo`: start the app on generated data (not built yet, milestone 4)
+- `make analyze`: write `results/` from the database (not built yet, milestone 3)
+- `make report`: build the site from `results/` (not built yet, milestone 4)
 
-## Code rules
+## Analysis rules
 
-- Business rules live in `services/` and have tests. Every data correction has a test named after the problem it fixes.
-- Bug fixes start with a failing test.
-- CI has no access to the real CSV. Test the importer on a small generated file that contains every known problem, and check the real totals locally with `make import`.
-- Enforce rules in the database too: foreign keys on, unique job numbers, valid statuses.
-- Pass today's date into functions that need it, so results can be tested.
-- Don't state a number in the README or UI unless code in this repo produces it.
-- Prefer the simple version. If Brandon couldn't explain a piece of code in an interview, simplify it or explain it to him before merging.
+- State the question and the metric definition before calculating anything.
+- Show the count behind every percentage, such as "57% (45 of 79)".
+- Give an uncertainty range for rates and forecasts. Call small samples small.
+- Check whether one customer drives a result before reporting it. Count customers as well as jobs.
+- Compare every forecast with a simple baseline, and report it even when the baseline wins.
+- Describe what happened. Don't claim a cause the data can't show. Ask Brandon for business context and label it as his.
+- There are no prices, so make no revenue or profit claims.
+- Never type a result into the report by hand. Every number comes from `results/`.
 
-## Interface rules
+## Chart and writing rules
 
-- Main use is a phone at the stringing machine: large tap targets, and adding a job for a returning customer takes under 30 seconds.
-- Use one shared stylesheet and shared templates. Fix layout problems there, not page by page.
-- Every page works at 390px and 1440px wide with no sideways scrolling.
-- Every list has an empty state, and every form error says what to fix and keeps what was typed.
-- Plain, specific labels. No filler text, decorative charts or stock dashboard cards.
+- The title states the finding. The subtitle gives the metric, the period and the count.
+- One message per chart. Use gray for context and one accent color for the point.
+- Label lines and bars directly where possible, start bar charts at zero, and never rely on color alone.
+- Keep one color per string across the whole report.
+- Every page works at 390px and 1440px wide with no sideways scrolling. Fix layout in the shared stylesheet, not page by page.
+- Write in plain words, and explain stringing terms once for readers who don't play.
 
 ## Working style
 
 - Take a goal to a finished, verified result. Don't stop at each step for approval.
-- Stop and ask before changing scope, the schema of saved data, or a rule in `agent_docs/`.
-- Before calling UI or importer work done, use the `verify` skill. Passing tests are not enough.
+- Ask before changing scope, a metric definition or an import rule.
+- Before calling report, chart or importer work done, use the `verify` skill. Passing tests are not enough.
 - Fix a problem everywhere it occurs, not only where it was reported.
+- Bug fixes start with a failing test.
+- Prefer code that is easy to read and explain over code that is clever or general.
 - Work on a branch, one topic per pull request. Commit messages say what changed and why.
-- Record real trade-offs in `docs/DECISIONS.md`: the choice, the alternative, why, and what would change our mind. A few lines each. This is Brandon's interview prep.
-- When Brandon corrects the same thing twice, suggest a line for this file.
+- Record real trade-offs in `docs/DECISIONS.md`: the choice, the alternative, why, and what would change our mind.
 
 ## Done means
 
-- A stranger can clone the repo and have the demo running in under five minutes using only the README.
-- The README opens with the problem, a screenshot and a demo link, and says how AI was used.
-- CI is green, and the importer matches the totals in `agent_docs/data.md`.
+- The first screen of the report answers the main question in three sentences or fewer.
+- Every finding leads to a recommendation, or says plainly why it doesn't.
+- The README has the main finding, one chart, a link to the report and a note on how AI was used.
+- A stranger can clone the repo and build the report from `results/` using only the README.
+- CI is green, and `make import` matches the totals in `agent_docs/data.md`.
 - No real customer data appears anywhere in the git history.
-- Brandon can answer from `docs/DECISIONS.md`: why SQLite, why no ORM, how bad data is handled, how restring flags were tested, and what he would do next.
