@@ -1,0 +1,172 @@
+{
+  "question": "How has the business changed?",
+  "first_date": "2024-01-15",
+  "last_date": "2026-12-22",
+  "totals": {
+    "jobs": 647,
+    "customers": 98,
+    "dated_jobs": 642
+  },
+  "years": [
+    {
+      "year": 2024,
+      "jobs": 227,
+      "active_customers": 33,
+      "new_customers": 33,
+      "jobs_per_active_customer": 6.9,
+      "top_10_share": 0.819,
+      "busiest_30_percent_customers": 10,
+      "busiest_30_percent_share": 0.819
+    },
+    {
+      "year": 2025,
+      "jobs": 151,
+      "active_customers": 45,
+      "new_customers": 32,
+      "jobs_per_active_customer": 3.4,
+      "top_10_share": 0.589,
+      "busiest_30_percent_customers": 14,
+      "busiest_30_percent_share": 0.682
+    },
+    {
+      "year": 2026,
+      "jobs": 264,
+      "active_customers": 57,
+      "new_customers": 33,
+      "jobs_per_active_customer": 4.6,
+      "top_10_share": 0.549,
+      "busiest_30_percent_customers": 17,
+      "busiest_30_percent_share": 0.686
+    }
+  ],
+  "year_to_year": [
+    {
+      "year": 2024,
+      "customers": 33,
+      "customers_active_next_year": 13,
+      "jobs": 227,
+      "jobs_next_year": 71,
+      "top_10": {
+        "jobs": 186,
+        "jobs_next_year": 56
+      }
+    },
+    {
+      "year": 2025,
+      "customers": 45,
+      "customers_active_next_year": 23,
+      "jobs": 151,
+      "jobs_next_year": 118,
+      "top_10": {
+        "jobs": 89,
+        "jobs_next_year": 68
+      }
+    }
+  ],
+  "absent_in_2025": {
+    "customers": 20,
+    "customers_last_seen_by_end_of_may_2024": 14,
+    "customers_with_one_visit_in_2024": 11
+  },
+  "half_years": [
+    {
+      "half_year": "2024 H1",
+      "jobs": 143,
+      "customers": 28
+    },
+    {
+      "half_year": "2024 H2",
+      "jobs": 84,
+      "customers": 15
+    },
+    {
+      "half_year": "2025 H1",
+      "jobs": 79,
+      "customers": 31
+    },
+    {
+      "half_year": "2025 H2",
+      "jobs": 72,
+      "customers": 26
+    },
+    {
+      "half_year": "2026 H1",
+      "jobs": 129,
+      "customers": 31
+    },
+    {
+      "half_year": "2026 H2",
+      "jobs": 135,
+      "customers": 43
+    }
+  ],
+  "quarters": [
+    {
+      "quarter": "2024 Q1",
+      "jobs": 72,
+      "customers": 20
+    },
+    {
+      "quarter": "2024 Q2",
+      "jobs": 71,
+      "customers": 17
+    },
+    {
+      "quarter": "2024 Q3",
+      "jobs": 35,
+      "customers": 12
+    },
+    {
+      "quarter": "2024 Q4",
+      "jobs": 49,
+      "customers": 9
+    },
+    {
+      "quarter": "2025 Q1",
+      "jobs": 37,
+      "customers": 18
+    },
+    {
+      "quarter": "2025 Q2",
+      "jobs": 42,
+      "customers": 20
+    },
+    {
+      "quarter": "2025 Q3",
+      "jobs": 42,
+      "customers": 15
+    },
+    {
+      "quarter": "2025 Q4",
+      "jobs": 30,
+      "customers": 16
+    },
+    {
+      "quarter": "2026 Q1",
+      "jobs": 54,
+      "customers": 18
+    },
+    {
+      "quarter": "2026 Q2",
+      "jobs": 75,
+      "customers": 26
+    },
+    {
+      "quarter": "2026 Q3",
+      "jobs": 67,
+      "customers": 26
+    },
+    {
+      "quarter": "2026 Q4",
+      "jobs": 68,
+      "customers": 32
+    }
+  ],
+  "notes": [
+    "Every 2024 customer counts as new, because the data starts in 2024.",
+    "The top 10 are a smaller part of a bigger customer base each year, so their share falls even if habits don't change. The busiest 30% is a like-for-like comparison.",
+    "The busiest customers of any year tend to string less the next year, because they were picked for an unusually busy one. Compare one pair of years with another."
+  ],
+  "holds": true,
+  "holds_without_busiest_customer": true
+}

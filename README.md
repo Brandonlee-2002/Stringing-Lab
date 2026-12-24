@@ -9,7 +9,7 @@ This project turns a messy spreadsheet of real stringing jobs into a clean datab
 3. Do new customers come back?
 4. How predictable is demand?
 
-**Status:** the import is done. The analysis and report come next.
+**Status:** the import and analysis are done. The report comes next.
 
 ## Set up
 
@@ -26,12 +26,18 @@ make check
 
 `make import` builds `data/stringing.db` from `data/stringing-data.csv` and prints what was corrected, warned about and rejected. Each run rebuilds the database, so it always matches the spreadsheet.
 
+## Analyze
+
+`make analyze` answers the four questions and writes the answers to `results/` as JSON. Those files are in this repo. They hold grouped numbers only, and no figure describes fewer than 5 customers.
+
 The real spreadsheet contains customer names, so it is not in this repo and neither is the database.
 
 ## Where things are
 
 - `src/stringing_lab/importer/`: reads the CSV and applies the correction rules
 - `src/stringing_lab/db/`: tables and SQL
+- `src/stringing_lab/analysis/`: one module per question
+- `results/`: the answers
 - `docs/DECISIONS.md`: why it is built this way
 - `agent_docs/`: the data rules and analysis plan given to the AI assistant
 

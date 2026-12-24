@@ -1,0 +1,55 @@
+{
+  "question": "How predictable is demand?",
+  "first_forecast": "2025-01",
+  "last_forecast": "2026-11",
+  "months_forecast": 23,
+  "methods": [
+    {
+      "method": "average_of_last_3_months",
+      "average_miss": 5.7
+    },
+    {
+      "method": "average_of_all_earlier_months",
+      "average_miss": 6.6,
+      "extra_miss_compared_with_best": {
+        "average": 1.0,
+        "low": -1.2,
+        "high": 3.0
+      }
+    },
+    {
+      "method": "same_as_last_month",
+      "average_miss": 7.2,
+      "extra_miss_compared_with_best": {
+        "average": 1.6,
+        "low": 0.0,
+        "high": 3.2
+      }
+    },
+    {
+      "method": "same_month_last_year",
+      "average_miss": 11.7,
+      "extra_miss_compared_with_best": {
+        "average": 6.0,
+        "low": 3.0,
+        "high": 9.2
+      }
+    }
+  ],
+  "jobs_per_month": {
+    "expected": 25,
+    "low": 18,
+    "high": 37,
+    "range_aims_to_cover": 0.8,
+    "range_check": {
+      "covered": 13,
+      "checked": 15
+    }
+  },
+  "notes": [
+    "The last month in the data is left out unless it is complete.",
+    "2025 was an unusual year, and about half of these forecasts are for 2025."
+  ],
+  "holds": true,
+  "holds_without_busiest_customer": true
+}

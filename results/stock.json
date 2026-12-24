@@ -1,0 +1,231 @@
+{
+  "question": "What should the business stock?",
+  "years": [
+    {
+      "year": 2024,
+      "jobs": 227,
+      "strings": [
+        {
+          "string": "BG66U",
+          "jobs": 70,
+          "customers": 7,
+          "share": 0.308
+        },
+        {
+          "string": "NBG95",
+          "jobs": 57,
+          "customers": 8,
+          "share": 0.251
+        },
+        {
+          "string": "BG80",
+          "jobs": 18,
+          "customers": 5,
+          "share": 0.079
+        },
+        {
+          "string": "Ex65",
+          "jobs": 9,
+          "customers": 5,
+          "share": 0.04
+        },
+        {
+          "string": "Other",
+          "jobs": 73,
+          "customers": 15,
+          "share": 0.322
+        }
+      ]
+    },
+    {
+      "year": 2025,
+      "jobs": 151,
+      "strings": [
+        {
+          "string": "BG65Ti",
+          "jobs": 40,
+          "customers": 9,
+          "share": 0.265
+        },
+        {
+          "string": "BG65",
+          "jobs": 20,
+          "customers": 7,
+          "share": 0.132
+        },
+        {
+          "string": "Ex65",
+          "jobs": 17,
+          "customers": 9,
+          "share": 0.113
+        },
+        {
+          "string": "BG80",
+          "jobs": 10,
+          "customers": 8,
+          "share": 0.066
+        },
+        {
+          "string": "BG80 P",
+          "jobs": 7,
+          "customers": 5,
+          "share": 0.046
+        },
+        {
+          "string": "Other",
+          "jobs": 57,
+          "customers": 20,
+          "share": 0.377
+        }
+      ]
+    },
+    {
+      "year": 2026,
+      "jobs": 264,
+      "strings": [
+        {
+          "string": "AB",
+          "jobs": 55,
+          "customers": 13,
+          "share": 0.208
+        },
+        {
+          "string": "Ex65",
+          "jobs": 50,
+          "customers": 12,
+          "share": 0.189
+        },
+        {
+          "string": "BG66U",
+          "jobs": 34,
+          "customers": 10,
+          "share": 0.129
+        },
+        {
+          "string": "BG65",
+          "jobs": 29,
+          "customers": 11,
+          "share": 0.11
+        },
+        {
+          "string": "BG80",
+          "jobs": 21,
+          "customers": 10,
+          "share": 0.08
+        },
+        {
+          "string": "NBG95",
+          "jobs": 11,
+          "customers": 5,
+          "share": 0.042
+        },
+        {
+          "string": "Other",
+          "jobs": 64,
+          "customers": 18,
+          "share": 0.242
+        }
+      ]
+    }
+  ],
+  "reuse": {
+    "all_repeat_visits": {
+      "count": 309,
+      "total": 377,
+      "customers": 58,
+      "rate": 0.82,
+      "low": 0.744,
+      "high": 0.871
+    },
+    "more_than_7_days_apart": {
+      "count": 212,
+      "total": 266,
+      "customers": 51,
+      "rate": 0.797,
+      "low": 0.722,
+      "high": 0.854
+    }
+  },
+  "stock": {
+    "from": "2026-12-23",
+    "through": "2027-03-23",
+    "expected_sets_in_total": 68,
+    "strings": [
+      {
+        "string": "AB",
+        "customers": 11,
+        "expected_sets": 20,
+        "low": 12,
+        "high": 31
+      },
+      {
+        "string": "Ex65",
+        "customers": 10,
+        "expected_sets": 12,
+        "low": 6,
+        "high": 21
+      },
+      {
+        "string": "BG66U",
+        "customers": 6,
+        "expected_sets": 8,
+        "low": 3,
+        "high": 16
+      },
+      {
+        "string": "BG65",
+        "customers": 9,
+        "expected_sets": 8,
+        "low": 3,
+        "high": 15
+      },
+      {
+        "string": "BG80",
+        "customers": 6,
+        "expected_sets": 5,
+        "low": 1,
+        "high": 10
+      },
+      {
+        "string": "Other",
+        "customers": 15,
+        "expected_sets": 17,
+        "low": 10,
+        "high": 28
+      }
+    ],
+    "strings_in_other": [
+      "ABB",
+      "Aerosonic",
+      "BG65Ti",
+      "BG80 P",
+      "Ex63",
+      "Gosen",
+      "Kizuna Z66",
+      "NBG95",
+      "NBG98",
+      "Skyarc"
+    ]
+  },
+  "past_forecasts": {
+    "periods": 9,
+    "forecasts": 29,
+    "average_miss": {
+      "half_of_last_26_weeks": 6.2,
+      "same_as_last_13_weeks": 7.9,
+      "average_of_all_earlier_weeks": 7.8
+    },
+    "range_aims_to_cover": 0.8,
+    "range_check": {
+      "covered": 15,
+      "checked": 21
+    }
+  },
+  "notes": [
+    "A string used by fewer than 5 customers in a period is counted in Other.",
+    "Stock figures are rounded to whole sets.",
+    "The ranges learn from past misses, which include the rebound after the unusually slow 2025, so they lean high."
+  ],
+  "holds": true,
+  "holds_without_busiest_customer": true
+}

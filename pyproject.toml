@@ -7,7 +7,7 @@ name = "stringing-lab"
 version = "0.1.0"
 description = "A data analysis of a badminton stringing business"
 requires-python = ">=3.12"
-dependencies = []
+dependencies = ["pandas>=2.2,<4"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8,<9", "ruff>=0.6,<1"]
