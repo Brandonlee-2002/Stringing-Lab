@@ -1,1 +1,1 @@
-"""A job tracker for a badminton stringing business."""
+"""A data analysis of a badminton stringing business."""

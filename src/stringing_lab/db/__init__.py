@@ -1,4 +1,4 @@
-"""Opens the SQLite database and creates its tables."""
+"""Opens the SQLite database, creating its tables if the file is new."""
 
 import sqlite3
 from pathlib import Path
@@ -11,5 +11,6 @@ def connect(path: Path | str) -> sqlite3.Connection:
     conn.row_factory = sqlite3.Row
     # SQLite leaves foreign keys off unless every connection asks for them.
     conn.execute("PRAGMA foreign_keys = ON")
-    conn.executescript(SCHEMA.read_text(encoding="utf-8"))
+    if not conn.execute("SELECT 1 FROM sqlite_schema").fetchone():
+        conn.executescript(SCHEMA.read_text(encoding="utf-8"))
     return conn

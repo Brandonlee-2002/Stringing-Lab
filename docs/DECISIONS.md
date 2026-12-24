@@ -5,7 +5,7 @@ Each entry gives the choice, the alternative, why, and what would change our min
 ## SQLite, not a database server
 
 - **Alternative:** PostgreSQL.
-- **Why:** one person uses this on one computer. SQLite is a single file with nothing to run or configure, and it still enforces foreign keys, unique job numbers and valid values.
+- **Why:** the real data stays on one computer and is rebuilt from one file. SQLite is a single file with nothing to run or configure, and it still enforces foreign keys, unique job numbers and valid values.
 - **Would change our mind:** several people writing at once, or hosting the real data on a server.
 
 ## Hand-written SQL, no ORM
@@ -28,15 +28,9 @@ Each entry gives the choice, the alternative, why, and what would change our min
 - **Detail:** a job marked picked up with no date is saved with a warning. The pickup is still useful, and only the date is unknown.
 - **Would change our mind:** the same rejection appearing often enough to deserve its own confirmed rule.
 
-## Importing again never overwrites a saved job
+## Every import rebuilds the database from the spreadsheet
 
-- **Alternative:** update saved jobs to match the spreadsheet.
-- **Why:** once the app is in use, the database is newer than the spreadsheet, and an old export could undo real work. New job numbers are added. If a saved job differs from the file, the saved value stays and the difference is reported.
-- **Cost:** changes made in the spreadsheet after the first import must be entered in the app too.
-- **Would change our mind:** the spreadsheet staying the main record for longer than planned.
-
-## Import issues describe the latest import only
-
-- **Alternative:** keep every report forever.
-- **Why:** the list answers "what is wrong with this file?" Replacing it keeps repeated imports from piling up copies.
-- **Would change our mind:** needing to show how the spreadsheet changed over time.
+- **Alternative:** add only new jobs and keep whatever is already saved. The first version did this, when the project was going to be an app that edited its own data.
+- **Why:** the spreadsheet is the main record. Rebuilding means the database always matches the file, a fix made in the spreadsheet always arrives, and importing twice cannot create duplicates.
+- **Detail:** the new database is built beside the old one and swapped in at the end, so a failed import leaves the old one in place.
+- **Would change our mind:** anything other than the spreadsheet adding or editing jobs, or a file too large to rebuild in a few seconds.
