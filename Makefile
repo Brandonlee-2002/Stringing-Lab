@@ -1,7 +1,7 @@
 PYTHON ?= python3.12
 BIN := .venv/bin
 
-.PHONY: setup check import
+.PHONY: setup check import analyze
 
 setup:
 	$(PYTHON) -m venv .venv
@@ -14,3 +14,6 @@ check:
 
 import:
 	$(BIN)/python -m stringing_lab.importer
+
+analyze:
+	$(BIN)/python -m stringing_lab.analysis

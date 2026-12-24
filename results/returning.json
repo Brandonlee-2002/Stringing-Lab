@@ -1,0 +1,78 @@
+{
+  "question": "Do new customers come back?",
+  "returned_within_days": {
+    "30": {
+      "count": 27,
+      "total": 79,
+      "rate": 0.342,
+      "low": 0.247,
+      "high": 0.452
+    },
+    "60": {
+      "count": 39,
+      "total": 79,
+      "rate": 0.494,
+      "low": 0.386,
+      "high": 0.602
+    },
+    "180": {
+      "count": 45,
+      "total": 79,
+      "rate": 0.57,
+      "low": 0.46,
+      "high": 0.673
+    }
+  },
+  "returned_between_8_and_180_days": {
+    "count": 40,
+    "total": 79,
+    "rate": 0.506,
+    "low": 0.398,
+    "high": 0.614
+  },
+  "by_first_visit": {
+    "2024": {
+      "count": 19,
+      "total": 33,
+      "rate": 0.576,
+      "low": 0.408,
+      "high": 0.728
+    },
+    "2025_and_2026": {
+      "count": 26,
+      "total": 46,
+      "rate": 0.565,
+      "low": 0.422,
+      "high": 0.698
+    }
+  },
+  "not_back_by_day_60_but_back_by_180": {
+    "count": 6,
+    "total": 40,
+    "rate": 0.15,
+    "low": 0.071,
+    "high": 0.291
+  },
+  "days_between_visits": {
+    "visits": 475,
+    "gaps": 377,
+    "median": 19.0,
+    "median_over_7_days": 32.0,
+    "gaps_of_7_days_or_less": 111
+  },
+  "predicting_the_next_visit": {
+    "predictions": 241,
+    "customers": 26,
+    "typical_miss_own_median": 13.0,
+    "typical_miss_overall_median": 11.0,
+    "average_miss_own_median": 29.5,
+    "average_miss_overall_median": 30.9
+  },
+  "notes": [
+    "Only customers whose first visit was at least 180 days before the last date count.",
+    "Dates are when a racket was strung, not dropped off. Two rackets left together but strung on different days look like a return, so the 8 to 180 day figure leaves out the first week.",
+    "Some 2024 customers may have been regulars before the data starts."
+  ],
+  "holds": true,
+  "holds_without_busiest_customer": true
+}

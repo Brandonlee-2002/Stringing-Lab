@@ -34,3 +34,30 @@ Each entry gives the choice, the alternative, why, and what would change our min
 - **Why:** the spreadsheet is the main record. Rebuilding means the database always matches the file, a fix made in the spreadsheet always arrives, and importing twice cannot create duplicates.
 - **Detail:** the new database is built beside the old one and swapped in at the end, so a failed import leaves the old one in place.
 - **Would change our mind:** anything other than the spreadsheet adding or editing jobs, or a file too large to rebuild in a few seconds.
+
+## Small groups are folded into "Other"
+
+- **Alternative:** publish every string's yearly count.
+- **Why:** many strings have only one or two users in a year, and people in a small badminton community can be recognized by their equipment. A string needs 5 customers in a period to be shown. If "Other" itself has fewer than 5, it takes in the next smallest string.
+- **Cost:** some of a string's history is missing, such as AB before 2026.
+- **Detail:** the code reruns each question without the busiest customer, but publishes only whether the finding still holds. The two sets of numbers side by side would reveal that customer's jobs.
+- **Would change our mind:** a much larger customer base.
+
+## Dependence on regulars is measured two ways
+
+- **Alternative:** only the share of jobs from the 10 busiest customers.
+- **Why:** 10 customers were 30% of the customer base in 2024 but a much smaller part of it by 2026, so their share falls even if habits stay the same. The share from the busiest 30% compares like with like.
+- **Would change our mind:** a stable number of customers, where both measures say the same thing.
+
+## Stock is forecast as half of the last 26 weeks
+
+- **Alternatives:** repeat the last 13 weeks, or use the average of all earlier weeks.
+- **Why:** it had the smallest average miss when tested on past 13-week periods, using only jobs from before each one. It is also easy to explain.
+- **Detail:** the range comes from those past misses. Drawing random months was tried first, but its ranges held too rarely. Testing the final range on past periods, using only what was known at the time, shows it still holds a little less often than the 80% it aims for.
+- **Would change our mind:** another method winning over a longer history.
+
+## The first week is left out of a second return rate
+
+- **Alternative:** report only returns within 1 to 180 days.
+- **Why:** the date is when a racket was strung. Two rackets dropped off together but strung on different days look like a return visit. The report can show both rates.
+- **Would change our mind:** recording drop-off dates, which would settle it.
