@@ -22,7 +22,7 @@ A spreadsheet export, checked December 23, 2026 after Brandon's corrections. If 
 
 | Column | Meaning | Import |
 |---|---|---|
-| Number | Job number, unique | Yes. Matching on it keeps re-imports from adding duplicates |
+| Number | Job number, unique | Yes. Used to detect duplicates |
 | Date Completed | Date strung, `M/D/YYYY`. Blank means not strung yet | Yes |
 | Name | Customer name, **private** | Local database only |
 | NameID, RacketID, StringID | Spreadsheet lookups, `#N/A` on filler rows. Unreliable: `Gosen` and `Ex68` share an ID | No, rebuild them |
@@ -53,5 +53,5 @@ Small steps backwards in date are normal, so don't "fix" them. Keep the original
 ## Limits to state honestly
 
 - No prices, so no revenue.
-- No drop-off or pickup dates, so no historical turnaround time. Record both for new jobs.
+- No drop-off or pickup dates, so no turnaround time.
 - One stringer and 98 customers. The 10 most frequent account for about 52% of jobs, so averages mostly describe regulars.
