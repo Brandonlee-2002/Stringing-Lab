@@ -1,0 +1,29 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    - index.qmd
+    - methods.qmd
+  resources:
+    - charts/*.svg
+
+website:
+  title: "Stringing Lab"
+  description: "What a badminton stringing business should stock next, from three years of real jobs"
+  search: false
+  navbar:
+    left:
+      - text: Report
+        href: index.qmd
+      - text: Methods
+        href: methods.qmd
+    right:
+      - text: Code
+        href: https://github.com/Brandonlee-2002/Stringing-Lab
+
+format:
+  html:
+    theme: [default, styles.scss]
+    toc: false
+    anchor-sections: false
+    lang: en

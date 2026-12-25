@@ -9,7 +9,7 @@ This project turns a messy spreadsheet of real stringing jobs into a clean datab
 3. Do new customers come back?
 4. How predictable is demand?
 
-**Status:** the import and analysis are done. The report comes next.
+**Status:** the import, analysis and report are built. Publishing the report comes next.
 
 ## Set up
 
@@ -32,12 +32,17 @@ make check
 
 The real spreadsheet contains customer names, so it is not in this repo and neither is the database.
 
+## Build the report
+
+Install [Quarto](https://quarto.org/docs/get-started/), then run `make report`. It builds the site in `report/_site/` from `results/`, so it works without the private data.
+
 ## Where things are
 
 - `src/stringing_lab/importer/`: reads the CSV and applies the correction rules
 - `src/stringing_lab/db/`: tables and SQL
 - `src/stringing_lab/analysis/`: one module per question
 - `results/`: the answers
+- `report/`: the report pages
 - `docs/DECISIONS.md`: why it is built this way
 - `agent_docs/`: the data rules and analysis plan given to the AI assistant
 

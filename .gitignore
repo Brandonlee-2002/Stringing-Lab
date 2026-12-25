@@ -26,3 +26,9 @@ CLAUDE.local.md
 
 # macOS
 .DS_Store
+
+# Built by make report
+report/_site/
+report/.quarto/
+report/charts/
+report/_variables.yml
