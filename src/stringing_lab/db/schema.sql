@@ -35,6 +35,13 @@ CREATE TABLE jobs (
 
 CREATE INDEX jobs_by_customer ON jobs (customer_id);
 
+-- One row about the spreadsheet itself, so the analysis can say how much of it was usable.
+CREATE TABLE import_file (
+    id          INTEGER PRIMARY KEY CHECK (id = 1),
+    rows        INTEGER NOT NULL CHECK (rows >= 0),
+    filler_rows INTEGER NOT NULL CHECK (filler_rows BETWEEN 0 AND rows)
+) STRICT;
+
 -- What the import corrected, warned about or rejected.
 CREATE TABLE import_issues (
     id              INTEGER PRIMARY KEY,

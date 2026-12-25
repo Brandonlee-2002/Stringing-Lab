@@ -61,3 +61,28 @@ Each entry gives the choice, the alternative, why, and what would change our min
 - **Alternative:** report only returns within 1 to 180 days.
 - **Why:** the date is when a racket was strung. Two rackets dropped off together but strung on different days look like a return visit. The report can show both rates.
 - **Would change our mind:** recording drop-off dates, which would settle it.
+
+## The report fills in numbers without running code in the pages
+
+- **Alternative:** Quarto pages with Python cells, which need Jupyter.
+- **Why:** `report.py` writes every number to one file, and the pages ask for them by name. That avoids another dependency, keeps the pages easy to read, and lets a test check that every name exists.
+- **Detail:** the build stops if a finding no longer holds, because the wording around a number can become wrong even when the number is right.
+- **Would change our mind:** readers wanting to see code beside each result.
+
+## Every chart is drawn twice
+
+- **Alternative:** one picture that shrinks to fit a phone.
+- **Why:** shrinking a laptop chart to phone width makes its labels about half size. The phone version keeps the same text size in a narrower layout.
+- **Would change our mind:** needing interactive charts.
+
+## The number of corrections is not published
+
+- **Alternative:** a full data-quality table with rows corrected and warned about.
+- **Why:** in the current file those rows belong to fewer than 5 customers. The methods page gives the rules and the file-level totals instead. `make import` still prints everything locally.
+- **Would change our mind:** corrections spread across 5 or more customers.
+
+## GitHub Actions publishes the site
+
+- **Alternative:** commit the built site, or publish it from Brandon's computer.
+- **Why:** the site is always built from the `results/` on `main`, after the checks pass, on a machine that has never held the private data.
+- **Would change our mind:** needing a private preview of each pull request.

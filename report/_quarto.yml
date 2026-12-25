@@ -1,0 +1,45 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    - index.qmd
+    - methods.qmd
+  resources:
+    - charts/*.svg
+    - charts/social-card.png
+
+website:
+  title: "Stringing Lab"
+  description: "What a badminton stringing business should stock next, from three years of real jobs"
+  site-url: https://brandonlee-2002.github.io/Stringing-Lab
+  favicon: favicon.svg
+  image: charts/social-card.png
+  image-alt: "Bar chart of the sets of each string to stock for the next three months. AB is highest."
+  open-graph: true
+  twitter-card:
+    card-style: summary_large_image
+  search: false
+  navbar:
+    left:
+      - text: Report
+        href: index.qmd
+      - text: Methods
+        href: methods.qmd
+    right:
+      - text: Code
+        href: https://github.com/Brandonlee-2002/Stringing-Lab
+  page-footer:
+    border: false
+    left: "By Brandon Lee"
+    right:
+      - text: GitHub
+        href: https://github.com/Brandonlee-2002
+      - text: Code for this report
+        href: https://github.com/Brandonlee-2002/Stringing-Lab
+
+format:
+  html:
+    theme: [default, styles.scss]
+    toc: false
+    anchor-sections: false
+    lang: en

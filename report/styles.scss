@@ -1,0 +1,63 @@
+/*-- scss:defaults --*/
+$body-bg: #ffffff;
+$body-color: #1b2420;
+$link-color: #2450b5;
+$font-family-sans-serif: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+$font-size-root: 17px;
+$navbar-bg: #ffffff;
+$navbar-fg: #1b2420;
+$navbar-hl: #2450b5;
+
+/*-- scss:rules --*/
+.navbar { border-bottom: 1px solid #dfe4e1; }
+.navbar-title { font-weight: 700; }
+
+/* The navigation and footer line up with the text column. */
+.navbar > .container-fluid, .nav-footer { max-width: 752px; margin: 0 auto; padding-left: 16px; padding-right: 16px; }
+.nav-footer { border-top: 1px solid #dfe4e1; color: #5b6761; font-size: 0.95rem; }
+
+
+#quarto-content.page-columns main.content {
+  max-width: 752px;
+  padding: 40px 16px 64px;
+  margin: 0 auto;
+  grid-column: 1 / -1;
+  width: 100%;
+}
+
+h1.title { font-size: clamp(1.75rem, 5vw, 2.4rem); font-weight: 750; line-height: 1.15; text-wrap: balance; }
+h2 { font-size: 1.55rem; font-weight: 700; margin-top: 3.5rem; padding: 0; border: 0; text-wrap: balance; }
+h3 { font-size: 1.15rem; font-weight: 700; margin-top: 2rem; text-wrap: balance; }
+p, li { line-height: 1.6; overflow-wrap: break-word; }
+
+.answer { font-size: 1.15rem; }
+.byline { color: #5b6761; font-size: 0.95rem; }
+
+.figures { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 1.75rem 0; padding: 1.25rem 0; border: solid #dfe4e1; border-width: 1px 0; }
+.figures p { margin: 0; color: #5b6761; font-size: 0.95rem; line-height: 1.4; }
+.figures .number { display: block; color: $body-color; font-size: 2rem; font-weight: 750; line-height: 1.15; }
+
+.contents p { margin: 0 0 0.25rem; }
+.contents ul { columns: 2; column-gap: 24px; list-style: none; margin: 0; padding: 0; }
+.contents li { break-inside: avoid; }
+.contents a { display: inline-block; padding: 0.25rem 0; }
+
+@media (max-width: 480px) {
+  .figures { gap: 16px; }
+  .figures p { font-size: 0.85rem; }
+  .figures .number { font-size: 1.6rem; }
+}
+
+
+/* A chart is a finding (h3), one line on what is measured, then the picture. */
+.chart { margin: 1.75rem 0 2rem; }
+.chart h3 { margin: 0 0 0.25rem; }
+.chart h3 + p { color: #5b6761; font-size: 0.95rem; line-height: 1.45; margin-bottom: 0.75rem; }
+.chart img { display: block; width: 100%; height: auto; }
+
+.do { background: #edf5f0; border-radius: 8px; padding: 1rem 1.25rem; margin-top: 1.5rem; }
+.do p:last-child { margin-bottom: 0; }
+
+table { font-size: 0.95rem; }
+td p { margin: 0; }
+.table-scroll { overflow-x: auto; margin-bottom: 1rem; }

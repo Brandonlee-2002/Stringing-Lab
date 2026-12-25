@@ -53,6 +53,7 @@ src/stringing_lab/
   db/         schema.sql and all SQL
   analysis/   one module per question, returns tables, draws nothing
   charts.py   shared chart style and chart functions
+  report.py   writes the charts and numbers the pages use
 results/      grouped results as JSON, safe to publish, committed
 report/       Quarto pages that read only from results/
 tests/        mirrors src/
@@ -68,7 +69,7 @@ The report reads `results/`, never the database, so CI can build it without priv
 - `make check`: ruff, then pytest. Must pass before every commit
 - `make import`: build the local database from the CSV and print the import report
 - `make analyze`: write `results/` from the database
-- `make report`: build the site from `results/` (not built yet, milestone 4)
+- `make report`: build the site from `results/` into `report/_site/`. Needs Quarto
 
 ## Analysis rules
 

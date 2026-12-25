@@ -1,0 +1,81 @@
+---
+title: "How this was done"
+image: charts/social-card.png
+image-alt: "Bar chart of the sets of each string to stock for the next three months. AB is highest."
+description-meta: "How the stringing records were cleaned, defined, forecast and checked."
+---
+
+## The data
+
+The source is a spreadsheet Brandon kept while running the business. It has {{< var data.jobs >}} jobs for {{< var data.customers >}} customers.
+
+The spreadsheet holds real names, so it stays on Brandon's computer. This page is built only from grouped results.
+
+### How much of the spreadsheet was usable
+
+::: {.table-scroll}
+| Check | Result |
+|:--|--:|
+| Rows in the spreadsheet | {{< var quality.rows >}} |
+| Empty template rows, skipped | {{< var quality.empty >}} |
+| Real jobs | {{< var quality.found >}} |
+| Jobs rejected | {{< var quality.rejected >}} |
+:::
+
+Most rows are an empty template waiting for future jobs. Counting them would make the business look more than four times its size. Every job kept has a racket, a string and a tension, because the import rejects a job without them.
+
+## Cleaning
+
+An import program reads the spreadsheet into a database and checks every row. Each problem has a written rule:
+
+- **Confirmed typos are corrected.** Examples are one misspelled string name and five dates with the wrong year. The original value is kept beside the correction. Those two are now fixed in the spreadsheet as well, but the rules stay in case an old copy comes back.
+- **Impossible dates and repeated job numbers are rejected** and reported. The program never guesses a date.
+- **Odd but possible dates are kept** with a warning.
+
+The database refuses the same mistakes on its own, as a second check. The number of corrections isn't published, because it describes fewer than 5 customers.
+
+## Definitions
+
+- **Job:** one racket strung, dated by the day it was strung.
+- **Visit:** one customer on one date, however many rackets. There were {{< var gaps.visits >}}.
+- **Active customer:** at least one job in the period.
+- **New customer:** first job falls in the period. Everyone in 2024 counts as new, because the data starts then.
+- **Returned within 180 days:** a second visit 1 to 180 days after the first. Only customers with a full 180 days of data after their first visit count.
+- **Busiest 30%:** the 30% of a year's active customers with the most jobs. That was {{< var year.y2024.busiest_count >}} people in 2024, {{< var year.y2025.busiest_count >}} in 2025 and {{< var year.y2026.busiest_count >}} in 2026.
+
+## Forecasts
+
+Every forecast was tested on the past, using only what was known at the time, and compared with simpler methods.
+
+**String stock.** The estimate is half of the last 26 weeks' use, because the next 13 weeks are half as long. The tests covered {{< var stock_check.periods >}} past 13-week periods and {{< var stock_check.forecasts >}} forecasts:
+
+::: {.table-scroll}
+| Method | Average miss, sets per string |
+|:--|--:|
+| Half of the last 26 weeks | {{< var stock_check.miss >}} |
+| Same as the last 13 weeks | {{< var stock_check.miss_last_13 >}} |
+| Average of all earlier weeks | {{< var stock_check.miss_all >}} |
+:::
+
+**Ranges.** The stock and monthly ranges come from the middle 80% of past misses. Those misses include the rebound after the slow 2025, so the ranges lean high.
+
+**Next visits.** Predicting one customer's next visit from their own habits typically missed by {{< var next_visit.own >}} days. Using everyone's median gap missed by {{< var next_visit.all >}}, over {{< var next_visit.predictions >}} predictions. Personal history didn't help enough to use, so this report predicts nobody's return date.
+
+## Uncertainty
+
+- Return rates use a 95% Wilson interval, which behaves well in small samples.
+- The reuse rate comes from redrawing whole customers at random 5,000 times. That keeps one regular's many visits from counting as many separate pieces of evidence.
+- The return rate was similar for customers who first came in 2024 ({{< var returned.first_2024.count >}} of {{< var returned.first_2024.total >}}) and later ({{< var returned.first_later.count >}} of {{< var returned.first_later.total >}}). Some 2024 customers may have been regulars before the data starts.
+
+## Checks
+
+- **One customer can't drive a finding.** Every question was answered again without the busiest customer, and each main finding held.
+- **Small groups stay private.** Nothing here describes fewer than 5 customers. Smaller groups are combined into "Other".
+- **Calculations are tested.** Each one is checked against a small example worked out by hand.
+- **No number is typed in.** Every figure and chart on this site comes from the results files.
+
+## How AI was used
+
+Brandon chose the questions, definitions and rules, supplied the business context, and reviewed the results. Claude Code wrote the code, tests and first draft of this report from his written plan.
+
+The code, results and design decisions are [on GitHub](https://github.com/Brandonlee-2002/Stringing-Lab).

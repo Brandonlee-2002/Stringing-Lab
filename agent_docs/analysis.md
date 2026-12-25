@@ -33,22 +33,19 @@ Jobs fell in 2025 and recovered, while the customer base widened every year.
 - Jobs per active customer went from 6.9 to 3.4, then back up to 4.6 in 2026.
 - The slowdown started before 2025: 71 jobs in the second quarter of 2024, then 35 in the third.
 
-**Brandon's account:** his machine's clamps began failing in January 2025 and got much worse by December 2025, when strings would pop at random. He was also focused on other things that year. Present this as the owner's account. The data has no record of machine problems or of jobs turned away.
-
-**How the account fits the data:** only partly, so don't say the clamps caused the drop.
+**When the drop happened:** the yearly table hides this, so show the data by half-year or quarter.
 
 | Half-year | 2024 H1 | 2024 H2 | 2025 H1 | 2025 H2 | 2026 H1 | 2026 H2 |
 |---|---|---|---|---|---|---|
 | Jobs | 143 | 84 | 79 | 72 | 129 | 135 |
 
-- The big fall came in the second half of 2024, before the clamps began failing.
-- Of the 20 customers from 2024 who didn't come back in 2025, 14 had made their last visit of 2024 by May, at least seven months before the clamp trouble.
-- The clamps may have helped keep 2025 low. The 10 busiest customers of 2024 strung far fewer rackets in 2025. Brandon's reduced focus could explain that equally well, and the data can't separate the two.
-- Jobs recovered in early 2026, soon after the clamps were at their worst.
+- The big fall came in the second half of 2024, not in 2025.
+- Of the 20 customers from 2024 who didn't come back in 2025, 14 had made their last visit of 2024 by May.
+- Jobs recovered in early 2026.
 
-Shade January to December 2025 on the jobs-over-time chart as "clamps failing (owner's account)". Show the data by half-year or quarter, because the yearly table hides when the fall happened. Treat 2025 as an unusual year in trends and forecasts.
+The data shows when jobs fell and which customers came less, but not why, so the report gives no cause. Treat 2025 as an unusual year in trends and forecasts.
 
-**Still to ask Brandon:** when the clamps were repaired or replaced, and what changed in the second half of 2024.
+**Still to ask Brandon:** what changed in the second half of 2024.
 
 ## 2. What should the business stock?
 
