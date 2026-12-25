@@ -32,9 +32,11 @@ website:
     border: false
     left: "By Brandon Lee"
     right:
+      - text: LinkedIn
+        href: https://www.linkedin.com/in/brandon-lee-sjsu/
       - text: GitHub
         href: https://github.com/Brandonlee-2002
-      - text: Code for this report
+      - text: Code
         href: https://github.com/Brandonlee-2002/Stringing-Lab
 
 format:
