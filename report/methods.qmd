@@ -1,22 +1,38 @@
 ---
 title: "How this was done"
+image: charts/social-card.png
+image-alt: "Bar chart of the sets of each string to stock for the next three months. AB is highest."
+description-meta: "How the stringing records were cleaned, defined, forecast and checked."
 ---
 
 ## The data
 
-The source is a spreadsheet Brandon kept while running the business. It has {{< var data.jobs >}} jobs for {{< var data.customers >}} customers. {{< var data.undated >}} jobs had no date because they were still waiting to be strung. They count toward totals, but not toward anything over time.
+The source is a spreadsheet Brandon kept while running the business. It has {{< var data.jobs >}} jobs for {{< var data.customers >}} customers.
 
 The spreadsheet holds real names, so it stays on Brandon's computer. This page is built only from grouped results.
+
+### How much of the spreadsheet was usable
+
+::: {.table-scroll}
+| Check | Result |
+|:--|--:|
+| Rows in the spreadsheet | {{< var quality.rows >}} |
+| Empty template rows, skipped | {{< var quality.empty >}} |
+| Real jobs | {{< var quality.found >}} |
+| Jobs rejected | {{< var quality.rejected >}} |
+:::
+
+Most rows are an empty template waiting for future jobs. Counting them would make the business look more than four times its size. Every job kept has a racket, a string and a tension, because the import rejects a job without them.
 
 ## Cleaning
 
 An import program reads the spreadsheet into a database and checks every row. Each problem has a written rule:
 
-- **Confirmed typos are corrected.** Examples are one misspelled string name and five dates with the wrong year. The original value is kept beside the correction.
+- **Confirmed typos are corrected.** Examples are one misspelled string name and five dates with the wrong year. The original value is kept beside the correction. Those two are now fixed in the spreadsheet as well, but the rules stay in case an old copy comes back.
 - **Impossible dates and repeated job numbers are rejected** and reported. The program never guesses a date.
 - **Odd but possible dates are kept** with a warning.
 
-The database refuses the same mistakes on its own, as a second check.
+The database refuses the same mistakes on its own, as a second check. The number of corrections isn't published, because it describes fewer than 5 customers.
 
 ## Definitions
 

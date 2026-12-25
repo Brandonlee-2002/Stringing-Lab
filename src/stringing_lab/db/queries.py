@@ -75,6 +75,12 @@ def insert_import_issue(
     )
 
 
+def insert_import_file(conn: sqlite3.Connection, *, rows: int, filler_rows: int) -> None:
+    conn.execute(
+        "INSERT INTO import_file (id, rows, filler_rows) VALUES (1, ?, ?)", (rows, filler_rows)
+    )
+
+
 def job_totals(conn: sqlite3.Connection) -> sqlite3.Row:
     return conn.execute(
         """

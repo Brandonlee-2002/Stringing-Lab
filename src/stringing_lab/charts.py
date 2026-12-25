@@ -19,7 +19,6 @@ SOFT = "#5b6761"
 GRID = "#dfe4e1"
 CONTEXT = "#a9b3ae"
 ACCENT = "#2f5fd0"
-SHADE = "#f3ead9"
 # One color per string across the whole report. Every other string is gray.
 STRING_COLORS = {"AB": "#0f7a4d", "BG66U": "#d9641e"}
 
@@ -46,12 +45,51 @@ def save(draw: Callable[[dict, bool], Figure], result: dict, name: str, folder: 
     for size in WIDTHS:
         with plt.rc_context(STYLE):
             figure = draw(result, size == "phone")
-            path = folder / f"{name}-{size}.svg"
-            figure.savefig(path, metadata={"Date": None}, transparent=True)
-            plt.close(figure)
-        # Laid out with matplotlib's own wide font, shown in the reader's system font.
-        svg = path.read_text(encoding="utf-8")
-        path.write_text(svg.replace("'DejaVu Sans'", "system-ui, Arial"), encoding="utf-8")
+            save_svg(figure, folder / f"{name}-{size}.svg", transparent=True)
+
+
+def save_svg(figure: Figure, path: Path, transparent: bool) -> None:
+    figure.savefig(path, metadata={"Date": None}, transparent=transparent)
+    plt.close(figure)
+    # Laid out with matplotlib's own wide font, shown in the reader's system font.
+    svg = path.read_text(encoding="utf-8").replace("'DejaVu Sans'", "system-ui, Arial")
+    path.write_text(svg, encoding="utf-8")
+
+
+def save_readme_chart(result: dict, path: Path) -> None:
+    """The stock chart on white, so it is readable on GitHub's dark theme too."""
+    with plt.rc_context(STYLE):
+        save_svg(stock(result, phone=False), path, transparent=False)
+
+
+def save_social_card(result: dict, path: Path) -> None:
+    """The picture shown when someone shares a link to the report: 1200 by 630 pixels."""
+    rows = [row for row in result["stock"]["strings"] if row["string"] != "Other"]
+    fonts = {"font.family": ["Arial", "Liberation Sans", "DejaVu Sans"]}
+    with plt.rc_context(STYLE | fonts):
+        figure = plt.figure(figsize=(12, 6.3), facecolor="white")
+        title = "What should a badminton\nstringing business stock next?"
+        figure.text(0.06, 0.9, title, fontsize=38, weight="bold", va="top", linespacing=1.15)
+        subtitle = "Sets of string to expect using in the next three months"
+        figure.text(0.06, 0.585, subtitle, fontsize=19, color=SOFT, va="top")
+        axes = figure.add_axes((0.15, 0.12, 0.79, 0.38))
+        for position, row in enumerate(rows):
+            color = STRING_COLORS.get(row["string"], CONTEXT)
+            axes.barh(position, row["expected_sets"], height=0.62, color=color)
+            axes.text(
+                row["expected_sets"] + 0.25,
+                position,
+                row["expected_sets"],
+                va="center",
+                fontsize=19,
+                weight="bold",
+            )
+        horizontal_axis(axes, [row["string"] for row in rows])
+        axes.tick_params(axis="y", labelsize=19)
+        axes.set_xticks([])
+        figure.text(0.06, 0.04, "Brandon Lee  |  Stringing Lab", fontsize=16, color=SOFT)
+        figure.savefig(path, dpi=100)
+        plt.close(figure)
 
 
 def new_figure(phone: bool, height: int, **options):
@@ -92,23 +130,11 @@ def stock(result: dict, phone: bool) -> Figure:
 
 
 def jobs_over_time(result: dict, phone: bool) -> Figure:
-    """Jobs per half-year, with the owner's account of 2025 shaded."""
+    """Jobs per half-year, with the first low half picked out."""
     rows = result["half_years"]
     figure, axes = new_figure(phone, 320)
     names = [row["half_year"] for row in rows]
-    first, last = names.index("2025 H1"), names.index("2025 H2")
-    axes.axvspan(first - 0.5, last + 0.5, color=SHADE, linewidth=0, zorder=0)
-    top = max(row["jobs"] for row in rows) * 1.32
-    label = "Clamps failing\n(owner's account)"
-    axes.text(
-        (first + last) / 2,
-        top * 0.98,
-        label,
-        ha="center",
-        va="top",
-        color=SOFT,
-        fontsize=9 if phone else None,
-    )
+    top = max(row["jobs"] for row in rows) * 1.12
     for position, row in enumerate(rows):
         color = ACCENT if row["half_year"] == "2024 H2" else CONTEXT
         axes.bar(position, row["jobs"], width=0.5, color=color)

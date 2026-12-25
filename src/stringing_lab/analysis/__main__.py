@@ -7,7 +7,7 @@ import sys
 from contextlib import closing
 from pathlib import Path
 
-from stringing_lab.analysis import business_change, demand, returning, stock
+from stringing_lab.analysis import business_change, data_quality, demand, returning, stock
 from stringing_lab.db import analysis_queries, connect
 
 QUESTIONS = {
@@ -36,6 +36,10 @@ def run(conn: sqlite3.Connection) -> dict[str, dict]:
     return results
 
 
+def write(path: Path, result: dict) -> None:
+    path.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Write the grouped results.")
     parser.add_argument("--db", type=Path, default=Path("data/stringing.db"))
@@ -48,13 +52,17 @@ def main() -> int:
 
     with closing(connect(args.db)) as conn:
         results = run(conn)
+        quality = data_quality.analyze(conn)
 
     args.out.mkdir(exist_ok=True)
     for name, result in results.items():
         path = args.out / f"{name}.json"
-        path.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+        write(path, result)
         without = "yes" if result["holds_without_busiest_customer"] else "NO"
         print(f"{path}: finding holds without the busiest customer: {without}")
+    path = args.out / "data_quality.json"
+    write(path, quality)
+    print(f"{path}: {quality['jobs_kept']} of {quality['jobs_found']} jobs kept")
     return 0
 
 

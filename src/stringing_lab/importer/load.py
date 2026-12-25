@@ -19,6 +19,7 @@ def build_database(csv_path: Path, db_path: Path) -> ParsedFile:
     building.unlink(missing_ok=True)
     try:
         with closing(connect(building)) as conn, conn:
+            queries.insert_import_file(conn, rows=parsed.rows, filler_rows=parsed.filler_rows)
             for job in parsed.jobs:
                 queries.insert_job(conn, **asdict(job))
             for issue in parsed.issues:

@@ -20,6 +20,11 @@ def totals(conn: sqlite3.Connection) -> dict[str, int]:
     return dict(row)
 
 
+def import_file(conn: sqlite3.Connection) -> dict[str, int]:
+    """How many rows the spreadsheet had, and how many were empty template rows."""
+    return dict(conn.execute("SELECT rows, filler_rows FROM import_file").fetchone())
+
+
 def date_range(conn: sqlite3.Connection) -> tuple[pd.Timestamp, pd.Timestamp]:
     first, last = conn.execute("SELECT MIN(strung_on), MAX(strung_on) FROM jobs").fetchone()
     return pd.Timestamp(first), pd.Timestamp(last)

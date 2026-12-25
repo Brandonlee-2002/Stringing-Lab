@@ -74,3 +74,15 @@ Each entry gives the choice, the alternative, why, and what would change our min
 - **Alternative:** one picture that shrinks to fit a phone.
 - **Why:** shrinking a laptop chart to phone width makes its labels about half size. The phone version keeps the same text size in a narrower layout.
 - **Would change our mind:** needing interactive charts.
+
+## The number of corrections is not published
+
+- **Alternative:** a full data-quality table with rows corrected and warned about.
+- **Why:** in the current file those rows belong to fewer than 5 customers. The methods page gives the rules and the file-level totals instead. `make import` still prints everything locally.
+- **Would change our mind:** corrections spread across 5 or more customers.
+
+## GitHub Actions publishes the site
+
+- **Alternative:** commit the built site, or publish it from Brandon's computer.
+- **Why:** the site is always built from the `results/` on `main`, after the checks pass, on a machine that has never held the private data.
+- **Would change our mind:** needing a private preview of each pull request.

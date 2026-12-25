@@ -14,7 +14,7 @@ PAGES = sorted((ROOT / "report").glob("*.qmd"))
 def results():
     return {
         name: json.loads((ROOT / "results" / f"{name}.json").read_text())
-        for name in report.QUESTIONS
+        for name in report.RESULT_FILES
     }
 
 
@@ -40,7 +40,9 @@ def test_page_values_match_the_results(results):
 
 
 def test_every_chart_is_drawn_for_phones_and_laptops_with_alt_text(tmp_path):
-    report.build(ROOT / "results", tmp_path)
+    report.build(ROOT / "results", tmp_path, tmp_path / "readme.svg")
+    assert (tmp_path / "readme.svg").exists()
+    assert (tmp_path / "charts" / "social-card.png").exists()
     for name in report.CHARTS:
         for size in ("phone", "laptop"):
             assert (tmp_path / "charts" / f"{name}-{size}.svg").stat().st_size > 1000
@@ -52,4 +54,18 @@ def test_report_stops_when_a_finding_no_longer_holds(tmp_path, results):
     for name, result in results.items():
         (tmp_path / f"{name}.json").write_text(json.dumps(result))
     with pytest.raises(ValueError, match="stock"):
-        report.build(tmp_path, tmp_path)
+        report.build(tmp_path, tmp_path, tmp_path / "readme.svg")
+
+
+def test_readme_finding_matches_the_results(results):
+    """The README can't ask for values by name, so check what is typed there."""
+    values = report.report_values(results)
+    readme = (ROOT / "README.md").read_text()
+    latest = values["year"]["y2026"]
+    assert f"about {values['stock']['AB']['expected']} sets" in readme
+    assert f"about {values['stock']['Ex65']['expected']}." in readme
+    assert (
+        f"{latest['busiest_count']} of {latest['customers']} customers brought"
+        f" {latest['busiest']} of jobs"
+    ) in readme
+    assert f"{values['data']['jobs']} jobs from {values['data']['customers']} customers" in readme

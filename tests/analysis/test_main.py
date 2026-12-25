@@ -22,7 +22,13 @@ def customer_counts(value, key=""):
 
 def test_committed_results_never_describe_fewer_than_5_customers():
     files = sorted(RESULTS.glob("*.json"))
-    assert [path.stem for path in files] == ["business_change", "demand", "returning", "stock"]
+    assert [path.stem for path in files] == [
+        "business_change",
+        "data_quality",
+        "demand",
+        "returning",
+        "stock",
+    ]
     counts = [pair for path in files for pair in customer_counts(json.loads(path.read_text()))]
     assert counts
     assert [pair for pair in counts if pair[1] < SMALLEST_GROUP] == []

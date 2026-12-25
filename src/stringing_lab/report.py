@@ -14,6 +14,7 @@ from pathlib import Path
 from stringing_lab import charts
 
 QUESTIONS = ("business_change", "stock", "returning", "demand")
+RESULT_FILES = (*QUESTIONS, "data_quality")
 
 
 def percent(share: float) -> str:
@@ -38,6 +39,7 @@ def rate_values(rate: dict) -> dict:
 def report_values(results: dict[str, dict]) -> dict:
     """Every number the pages mention, already formatted."""
     change, stock, returning, demand = (results[name] for name in QUESTIONS)
+    quality = results["data_quality"]
     years = {
         f"y{row['year']}": {
             "jobs": row["jobs"],
@@ -72,9 +74,14 @@ def report_values(results: dict[str, dict]) -> dict:
             "jobs": change["totals"]["jobs"],
             "customers": change["totals"]["customers"],
             "dated": change["totals"]["dated_jobs"],
-            "undated": change["totals"]["jobs"] - change["totals"]["dated_jobs"],
             "first": long_date(change["first_date"]),
             "last": long_date(change["last_date"]),
+        },
+        "quality": {
+            "rows": f"{quality['rows']:,}",
+            "empty": f"{quality['empty_rows']:,}",
+            "found": quality["jobs_found"],
+            "rejected": quality["jobs_rejected"],
         },
         "year": years,
         "half": {
@@ -173,8 +180,7 @@ def alt_texts(results: dict[str, dict]) -> dict[str, str]:
             for row in stock["stock"]["strings"]
         ),
         "jobs_over_time": "Jobs per half-year: "
-        + ", ".join(f"{row['half_year']} {row['jobs']}" for row in change["half_years"])
-        + ". 2025 is shaded: clamps failing, by the owner's account",
+        + ", ".join(f"{row['half_year']} {row['jobs']}" for row in change["half_years"]),
         "dependence": "Share of jobs: "
         + "; ".join(
             f"{row['year']}, busiest 30% of customers {percent(row['busiest_30_percent_share'])},"
@@ -214,15 +220,15 @@ def picture(name: str, alt: str) -> str:
     )
 
 
-def build(results_folder: Path, report_folder: Path) -> None:
+def build(results_folder: Path, report_folder: Path, readme_chart: Path) -> None:
     results = {
         name: json.loads((results_folder / f"{name}.json").read_text(encoding="utf-8"))
-        for name in QUESTIONS
+        for name in RESULT_FILES
     }
     changed = [
         name
-        for name, result in results.items()
-        if not (result["holds"] and result["holds_without_busiest_customer"])
+        for name in QUESTIONS
+        if not (results[name]["holds"] and results[name]["holds_without_busiest_customer"])
     ]
     if changed:
         raise ValueError(
@@ -236,6 +242,8 @@ def build(results_folder: Path, report_folder: Path) -> None:
     for name, (draw, question) in CHARTS.items():
         charts.save(draw, results[question], name, folder)
         (folder / f"_{name}.qmd").write_text(picture(name, alts[name]), encoding="utf-8")
+    charts.save_social_card(results["stock"], folder / "social-card.png")
+    charts.save_readme_chart(results["stock"], readme_chart)
     # Quarto reads this file by name. JSON is valid YAML.
     values = json.dumps(report_values(results), indent=2)
     (report_folder / "_variables.yml").write_text(values + "\n", encoding="utf-8")
@@ -245,9 +253,10 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Prepare the report's charts and numbers.")
     parser.add_argument("--results", type=Path, default=Path("results"))
     parser.add_argument("--report", type=Path, default=Path("report"))
+    parser.add_argument("--readme-chart", type=Path, default=Path("docs/stock-chart.svg"))
     args = parser.parse_args()
     try:
-        build(args.results, args.report)
+        build(args.results, args.report, args.readme_chart)
     except ValueError as error:
         print(error, file=sys.stderr)
         return 1
