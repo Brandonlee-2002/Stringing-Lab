@@ -86,3 +86,10 @@ Each entry gives the choice, the alternative, why, and what would change our min
 - **Alternative:** commit the built site, or publish it from Brandon's computer.
 - **Why:** the site is always built from the `results/` on `main`, after the checks pass, on a machine that has never held the private data.
 - **Would change our mind:** needing a private preview of each pull request.
+
+## The heading font is stored in the repo
+
+- **Alternative:** load it from Google Fonts, or use only fonts already on the reader's device.
+- **Why:** the headings look the same everywhere, and opening the report contacts no other company. Archivo's license allows this and is kept beside the font.
+- **Cost:** one 93 KB file.
+- **Would change our mind:** needing several more fonts.
