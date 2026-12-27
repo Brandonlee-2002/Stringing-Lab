@@ -11,6 +11,37 @@ The source is a spreadsheet Brandon kept while running the business. It has {{< 
 
 The spreadsheet holds real names, so it stays on Brandon's computer. This page is built only from grouped results.
 
+### What the data looks like
+
+Each row is one job. **These four rows are invented** to show the format, because real rows could identify a customer even without a name.
+
+::: {.swipe}
+Swipe the table sideways to see every column.
+:::
+
+::: {.table-scroll .rows}
+| Job | Date strung | Customer | Racket | String | Tension | Paid | Picked up |
+|--:|:--|:--|:--|:--|--:|:--|:--|
+| 1001 | 3/2/2026 | Customer A | Racket X | AB | 26 | Yes | Yes |
+| 1002 | 3/2/2026 | Customer A | Racket Y | BG80 | 27 | Yes | Yes |
+| 1003 | 3/5/2026 | Customer B | Racket X | Ex65 | 24 | Yes | Yes |
+| 1004 | 3/9/2026 | Customer C | Racket Z | BG66U | 25 | No | No |
+:::
+
+**Tension** is how tightly the string is pulled, in pounds. The first two rows are two jobs but one visit, because they share a customer and a date.
+
+The real data, grouped by year. **New** counts first-time customers, and **jobs each** is the average per customer:
+
+::: {.table-scroll}
+| Year | Jobs | Customers | New | Jobs each |
+|:--|--:|--:|--:|--:|
+| 2024 | {{< var year.y2024.jobs >}} | {{< var year.y2024.customers >}} | {{< var year.y2024.new >}} | {{< var year.y2024.per_customer >}} |
+| 2025 | {{< var year.y2025.jobs >}} | {{< var year.y2025.customers >}} | {{< var year.y2025.new >}} | {{< var year.y2025.per_customer >}} |
+| 2026 | {{< var year.y2026.jobs >}} | {{< var year.y2026.customers >}} | {{< var year.y2026.new >}} | {{< var year.y2026.per_customer >}} |
+:::
+
+The data runs from {{< var data.first >}} to {{< var data.last >}}, so 2024 and 2026 are not quite full years.
+
 ### How much of the spreadsheet was usable
 
 ::: {.table-scroll}
@@ -72,7 +103,7 @@ Every forecast was tested on the past, using only what was known at the time, an
 - **One customer can't drive a finding.** Every question was answered again without the busiest customer, and each main finding held.
 - **Small groups stay private.** Nothing here describes fewer than 5 customers. Smaller groups are combined into "Other".
 - **Calculations are tested.** Each one is checked against a small example worked out by hand.
-- **No number is typed in.** Every figure and chart on this site comes from the results files.
+- **No number is typed in.** Apart from the four invented example rows, every figure and chart on this site comes from the results files.
 
 ## How AI was used
 

@@ -88,11 +88,20 @@ p, li { line-height: 1.6; overflow-wrap: break-word; }
 table { font-size: 0.95rem; }
 td p { margin: 0; }
 .table-scroll { overflow-x: auto; margin-bottom: 1rem; }
+.table-scroll table { margin-bottom: 0; }
+/* Wide sample rows keep their shape and scroll inside their own box on a phone. */
+.rows th, .rows td { white-space: nowrap; }
+.swipe { display: none; }
 
 footer.footer { background: $navy; }
 .nav-footer { background: $navy; color: #c3cee2; font-size: 0.95rem; padding-top: 1rem; padding-bottom: 1rem; }
 .nav-footer .nav-footer-center { display: none; }
 .nav-footer a, .nav-footer .nav-link { color: #ffffff; }
+
+@media (max-width: 680px) {
+  .swipe { display: block; color: $navy-soft; font-size: 0.9rem; }
+  .swipe p { margin-bottom: 0.5rem; }
+}
 
 @media (max-width: 480px) {
   #title-block-header { padding-top: 32px; }
