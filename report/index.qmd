@@ -5,6 +5,7 @@ image-alt: "Bar chart of the sets of each string to stock for the next three mon
 description-meta: "Which strings to stock, how much the business depends on regulars, and when to follow up with new customers, from three years of real jobs."
 ---
 
+::::: {.hero}
 ::: {.byline}
 By Brandon Lee. Data through {{< var data.last >}}.
 :::
@@ -24,6 +25,8 @@ By Brandon Lee. Data through {{< var data.last >}}.
 [{{< var year.y2026.busiest >}}]{.number} of 2026 jobs came from {{< var year.y2026.busiest_count >}} of {{< var year.y2026.customers >}} customers
 :::
 ::::
+
+:::::
 
 ::: {.contents}
 **In this report**
@@ -138,10 +141,12 @@ The recent average isn't clearly better than the average of all earlier months (
 
 ## Recommendations {#recommendations}
 
+::: {.steps}
 1. **Stock five strings.** AB, Ex65, BG66U, BG65 and BG80, using the estimates above. Buy the rest to order.
 2. **Follow up at two months.** Message new customers who haven't returned by then, and track the result.
 3. **Look after regulars.** Get in touch when one goes quiet, and note the reason they give.
 4. **Record more.** Add drop-off date, pickup date, price, machine downtime and jobs turned away. Those would answer the questions this data can't.
+:::
 
 ## Limits {#limits}
 

@@ -14,13 +14,15 @@ import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib.axes import Axes  # noqa: E402
 from matplotlib.figure import Figure  # noqa: E402
 
-INK = "#1b2420"
-SOFT = "#5b6761"
-GRID = "#dfe4e1"
-CONTEXT = "#a9b3ae"
-ACCENT = "#2f5fd0"
+# These match report/styles.scss.
+HEADER = "#0e4534"
+INK = "#14233f"
+SOFT = "#54607a"
+GRID = "#dde2ea"
+CONTEXT = "#b0b9c4"
+ACCENT = "#2857b8"
 # One color per string across the whole report. Every other string is gray.
-STRING_COLORS = {"AB": "#0f7a4d", "BG66U": "#d9641e"}
+STRING_COLORS = {"AB": "#14704c", "BG66U": "#c9581a"}
 
 WIDTHS = {"laptop": 720, "phone": 358}  # CSS pixels
 PIXELS_PER_INCH = 96
@@ -69,10 +71,21 @@ def save_social_card(result: dict, path: Path) -> None:
     with plt.rc_context(STYLE | fonts):
         figure = plt.figure(figsize=(12, 6.3), facecolor="white")
         title = "What should a badminton\nstringing business stock next?"
-        figure.text(0.06, 0.9, title, fontsize=38, weight="bold", va="top", linespacing=1.15)
+        band = plt.Rectangle((0, 0.62), 1, 0.38, color=HEADER, transform=figure.transFigure)
+        figure.add_artist(band)
+        figure.text(
+            0.06,
+            0.81,
+            title,
+            fontsize=40,
+            weight="bold",
+            va="center",
+            color="white",
+            linespacing=1.15,
+        )
         subtitle = "Sets of string to expect using in the next three months"
-        figure.text(0.06, 0.585, subtitle, fontsize=19, color=SOFT, va="top")
-        axes = figure.add_axes((0.15, 0.12, 0.79, 0.38))
+        figure.text(0.06, 0.565, subtitle, fontsize=19, color=SOFT, va="top")
+        axes = figure.add_axes((0.15, 0.12, 0.79, 0.36))
         for position, row in enumerate(rows):
             color = STRING_COLORS.get(row["string"], CONTEXT)
             axes.barh(position, row["expected_sets"], height=0.62, color=color)

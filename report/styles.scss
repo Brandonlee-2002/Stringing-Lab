@@ -1,63 +1,103 @@
 /*-- scss:defaults --*/
-$body-bg: #ffffff;
-$body-color: #1b2420;
-$link-color: #2450b5;
+$green: #0e4534;      // header
+$green-mid: #14704c;  // recommendations, and AB in the charts
+$green-tint: #e9f3ed;
+$green-soft: #c4dcd1; // quieter text on the header
+$amber: #f6b73c;      // highlights on dark backgrounds only
+$navy: #14233f;       // text and footer
+$navy-soft: #54607a;
+$line: #dde2ea;
+
+$body-bg: #f7f9fa;
+$body-color: $navy;
+$link-color: #2857b8;
 $font-family-sans-serif: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+$headings-font-family: "Archivo", system-ui, sans-serif;
 $font-size-root: 17px;
-$navbar-bg: #ffffff;
-$navbar-fg: #1b2420;
-$navbar-hl: #2450b5;
+$navbar-bg: $green;
+$navbar-fg: $green-soft;
+$navbar-hl: $amber;
 
 /*-- scss:rules --*/
-.navbar { border-bottom: 1px solid #dfe4e1; }
-.navbar-title { font-weight: 700; }
-
-/* The navigation and footer line up with the text column. */
-.navbar > .container-fluid, .nav-footer { max-width: 752px; margin: 0 auto; padding-left: 16px; padding-right: 16px; }
-.nav-footer { border-top: 1px solid #dfe4e1; color: #5b6761; font-size: 0.95rem; }
-
+.navbar-title { color: #ffffff; font-family: $headings-font-family; font-weight: 750; font-stretch: 110%; }
 
 #quarto-content.page-columns main.content {
   max-width: 752px;
-  padding: 40px 16px 64px;
+  padding: 0 16px 80px;
   margin: 0 auto;
   grid-column: 1 / -1;
   width: 100%;
 }
 
-h1.title { font-size: clamp(1.75rem, 5vw, 2.4rem); font-weight: 750; line-height: 1.15; text-wrap: balance; }
-h2 { font-size: 1.55rem; font-weight: 700; margin-top: 3.5rem; padding: 0; border: 0; text-wrap: balance; }
-h3 { font-size: 1.15rem; font-weight: 700; margin-top: 2rem; text-wrap: balance; }
+/* The navigation, header and footer line up with the text column. */
+.navbar > .container-fluid, .nav-footer { max-width: 752px; margin: 0 auto; padding-left: 16px; padding-right: 16px; }
+
+/* The header is one green band across the window. A shadow draws the sides, because it
+   can't cause sideways scrolling the way a wider box can. */
+#title-block-header, .hero {
+  background: $green;
+  box-shadow: 0 0 0 100vmax $green;
+  clip-path: inset(0 -100vmax);
+  color: $green-soft;
+  margin: 0;
+}
+#title-block-header { padding: 48px 0 40px; }
+#title-block-header:has(+ .hero) { padding-bottom: 16px; }
+#title-block-header:not(:has(+ .hero)) { margin-bottom: 48px; }
+/* Overlaps the title by a pixel, so no line shows where the two meet. */
+.hero { position: relative; margin: -1px 0 40px; padding: 1px 0 40px; }
+
+h1, h2, h3 { font-stretch: 108%; letter-spacing: -0.015em; text-wrap: balance; }
+h1.title { color: #ffffff; font-size: clamp(1.9rem, 6vw, 2.65rem); font-weight: 800; line-height: 1.08; margin: 0; }
+h2 { font-size: clamp(1.5rem, 4.5vw, 1.85rem); font-weight: 750; line-height: 1.2; margin-top: 4.5rem; margin-bottom: 1rem; padding: 0; border: 0; }
+h3 { font-size: 1.15rem; font-weight: 700; margin-top: 2rem; }
 p, li { line-height: 1.6; overflow-wrap: break-word; }
 
-.answer { font-size: 1.15rem; }
-.byline { color: #5b6761; font-size: 0.95rem; }
+.byline { font-size: 0.95rem; }
+.answer { font-size: 1.2rem; }
+.answer strong { color: #ffffff; }
 
-.figures { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 1.75rem 0; padding: 1.25rem 0; border: solid #dfe4e1; border-width: 1px 0; }
-.figures p { margin: 0; color: #5b6761; font-size: 0.95rem; line-height: 1.4; }
-.figures .number { display: block; color: $body-color; font-size: 2rem; font-weight: 750; line-height: 1.15; }
+.figures { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 2rem; }
+.figures p { margin: 0; font-size: 0.95rem; line-height: 1.4; }
+.figures .number { display: block; color: $amber; font-family: $headings-font-family; font-size: 2.8rem; font-weight: 800; font-stretch: 108%; letter-spacing: -0.02em; line-height: 1.1; margin-bottom: 0.25rem; }
 
 .contents p { margin: 0 0 0.25rem; }
 .contents ul { columns: 2; column-gap: 24px; list-style: none; margin: 0; padding: 0; }
 .contents li { break-inside: avoid; }
 .contents a { display: inline-block; padding: 0.25rem 0; }
 
-@media (max-width: 480px) {
-  .figures { gap: 16px; }
-  .figures p { font-size: 0.85rem; }
-  .figures .number { font-size: 1.6rem; }
+/* A chart is a finding (h3), one line on what is measured, then the picture. The panel
+   reaches past the text column, so the picture keeps the size it was drawn at. */
+.chart { background: #ffffff; border: solid $line; border-width: 1px 0; margin: 2rem -16px 2.25rem; padding: 20px 16px; }
+.chart h3 { margin: 0 0 0.25rem; }
+.chart h3 + p { color: $navy-soft; font-size: 0.95rem; line-height: 1.45; margin-bottom: 0.75rem; }
+.chart p:last-child { margin-bottom: 0; }
+.chart img { display: block; width: 100%; height: auto; }
+@media (min-width: 820px) {
+  .chart { border-width: 1px; border-radius: 12px; margin-left: -28px; margin-right: -28px; padding: 26px 27px; }
 }
 
-
-/* A chart is a finding (h3), one line on what is measured, then the picture. */
-.chart { margin: 1.75rem 0 2rem; }
-.chart h3 { margin: 0 0 0.25rem; }
-.chart h3 + p { color: #5b6761; font-size: 0.95rem; line-height: 1.45; margin-bottom: 0.75rem; }
-.chart img { display: block; width: 100%; height: auto; }
-
-.do { background: #edf5f0; border-radius: 8px; padding: 1rem 1.25rem; margin-top: 1.5rem; }
+.do { background: $green-tint; border-radius: 10px; padding: 1.1rem 1.4rem; margin-top: 1.75rem; }
 .do p:last-child { margin-bottom: 0; }
+.do strong:first-child { color: $green-mid; }
+
+.steps ol { list-style: none; counter-reset: step; margin: 0; padding: 0; }
+.steps li { counter-increment: step; position: relative; border-top: 1px solid $line; padding: 1rem 0 1rem 3.25rem; }
+.steps li::before { content: counter(step); position: absolute; left: 0; top: 0.8rem; color: $green-mid; font-family: $headings-font-family; font-size: 1.8rem; font-weight: 800; line-height: 1.2; }
 
 table { font-size: 0.95rem; }
 td p { margin: 0; }
 .table-scroll { overflow-x: auto; margin-bottom: 1rem; }
+
+footer.footer { background: $navy; }
+.nav-footer { background: $navy; color: #c3cee2; font-size: 0.95rem; padding-top: 1rem; padding-bottom: 1rem; }
+.nav-footer .nav-footer-center { display: none; }
+.nav-footer a, .nav-footer .nav-link { color: #ffffff; }
+
+@media (max-width: 480px) {
+  #title-block-header { padding-top: 32px; }
+  .answer { font-size: 1.1rem; }
+  .figures { gap: 14px; }
+  .figures p { font-size: 0.85rem; }
+  .figures .number { font-size: 2rem; }
+}
