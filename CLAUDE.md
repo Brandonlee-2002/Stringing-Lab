@@ -1,8 +1,8 @@
 # Stringing-Lab
 
-A data analysis of Brandon's badminton stringing business: 647 real jobs from 98 customers, January 2024 to December 2026. It turns a messy spreadsheet into a clean database, answers four business questions, and publishes the findings as a short report.
+A data analysis of Brandon's badminton stringing business: 647 real jobs from 98 customers, January 2024 to December 2026. It turns a messy spreadsheet into a clean database, shows how different every player's setup is, and publishes the findings as a short report.
 
-**Main question:** what should the business stock next, and how much does it still depend on a few regulars?
+**Main question:** how different is each badminton player's setup, and what does that mean for what to stock? Brandon chose this story in December 2026. It replaced one about jobs falling in 2024, which stays out of the report.
 
 **Audience:** hiring managers and analysts. Many will read only the first screen, so lead with the answer. Others will check the method, so every number must be traceable to code.
 
@@ -21,7 +21,7 @@ A data analysis of Brandon's badminton stringing business: 647 real jobs from 98
 ## Read when relevant
 
 - `agent_docs/data.md`: columns, import rules, expected totals. Read before importer or schema work.
-- `agent_docs/analysis.md`: the four questions, metric definitions, methods and early findings. Read before any analysis, chart or report work.
+- `agent_docs/analysis.md`: the questions, metric definitions, methods and early findings. Read before any analysis, chart or report work.
 
 ## Scope
 

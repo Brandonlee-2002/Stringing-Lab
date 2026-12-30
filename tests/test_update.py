@@ -66,7 +66,7 @@ def test_summary_shows_changes_and_new_strings():
     jobs = before["business_change"]["totals"]["jobs"]
     assert f"{jobs}  ->  {jobs + 14}" in text
     assert "New String" in text
-    assert text.count("no change") == 5
+    assert text.count("no change") == 6
 
 
 def test_a_failed_command_stops_with_its_output():

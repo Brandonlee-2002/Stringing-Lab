@@ -118,3 +118,10 @@ Each entry gives the choice, the alternative, why, and what would change our min
 - **Why:** a year with one week of jobs looks like a collapse next to a full year, and can describe a few customers. A year, half or quarter is listed once the data reaches its final month. Totals, stock, return rates and monthly forecasts still use every job.
 - **Cost:** 2027 stays out of the yearly tables until December 2027.
 - **Would change our mind:** comparing the same months of each year instead.
+
+## The report leads with how different players are
+
+- **Alternative:** lead with what to stock and how much the business depends on regulars, as the first version did.
+- **Why:** Brandon wants the data to show how individual each player is. It is also the strongest result: nearly every customer has a setup nobody else has used.
+- **Detail:** variety is partly chance when there are many options, so the report also gives the figure for strings and tensions dealt at random. Setups themselves are never published, because one can identify a player.
+- **Would change our mind:** enough customers that setups start to repeat.

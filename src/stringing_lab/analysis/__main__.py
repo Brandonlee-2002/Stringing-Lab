@@ -7,10 +7,11 @@ import sys
 from contextlib import closing
 from pathlib import Path
 
-from stringing_lab.analysis import business_change, data_quality, demand, returning, stock
+from stringing_lab.analysis import business_change, data_quality, demand, players, returning, stock
 from stringing_lab.db import analysis_queries, connect
 
 QUESTIONS = {
+    "players": players,
     "business_change": business_change,
     "stock": stock,
     "returning": returning,

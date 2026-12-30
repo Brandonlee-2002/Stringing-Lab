@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="540pt" height="172.5pt" viewBox="0 0 540 172.5" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 172.5 
+L 540 172.5 
+L 540 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 78.869849 169.49976 
+L 536.99976 169.49976 
+L 536.99976 3.00024 
+L 78.869849 3.00024 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1"/>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_1"/>
+     <g id="text_1">
+      <text style="font-size: 10.5px; font-family: system-ui, Arial, 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #14233f" x="75.369849" y="30.881062" transform="rotate(-0 75.369849 30.881062)">Racket</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_2"/>
+     <g id="text_2">
+      <text style="font-size: 10.5px; font-family: system-ui, Arial, 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #14233f" transform="translate(39.814224 84.463257)">Racket</text>
+      <text style="font-size: 10.5px; font-family: system-ui, Arial, 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #14233f" transform="translate(22.138131 97.066128)">and string</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_3"/>
+     <g id="text_3">
+      <text style="font-size: 10.5px; font-family: system-ui, Arial, 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #14233f" transform="translate(3.00024 143.821374)">Racket, string</text>
+      <text style="font-size: 10.5px; font-family: system-ui, Arial, 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #14233f" transform="translate(13.580631 156.424246)">and tension</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 78.869849 10.5684 
+L 226.065293 10.5684 
+L 226.065293 43.215365 
+L 78.869849 43.215365 
+z
+" clip-path="url(#p12df96698c)" style="fill: #b0b9c4"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 78.869849 69.926518 
+L 385.986567 69.926518 
+L 385.986567 102.573482 
+L 78.869849 102.573482 
+z
+" clip-path="url(#p12df96698c)" style="fill: #b0b9c4"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 78.869849 129.284635 
+L 489.914186 129.284635 
+L 489.914186 161.9316 
+L 78.869849 161.9316 
+z
+" clip-path="url(#p12df96698c)" style="fill: #2857b8"/>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: system-ui, Arial, 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #14233f" x="232.428208" y="29.619421" transform="rotate(-0 232.428208 29.619421)">35%</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: system-ui, Arial, 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #14233f" x="392.349483" y="88.977539" transform="rotate(-0 392.349483 88.977539)">72%</text>
+   </g>
+   <g id="text_6">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: system-ui, Arial, 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #14233f" x="496.277101" y="148.335657" transform="rotate(-0 496.277101 148.335657)">97%</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p12df96698c">
+   <rect x="78.869849" y="3.00024" width="458.129911" height="166.49952"/>
+  </clipPath>
+ </defs>
+</svg>

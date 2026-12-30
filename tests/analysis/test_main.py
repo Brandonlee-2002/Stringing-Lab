@@ -26,6 +26,7 @@ def test_committed_results_never_describe_fewer_than_5_customers():
         "business_change",
         "data_quality",
         "demand",
+        "players",
         "returning",
         "stock",
     ]

@@ -11,11 +11,11 @@ project:
 
 website:
   title: "Stringing Lab"
-  description: "What a badminton stringing business should stock next, from three years of real jobs"
+  description: "How different badminton players' setups are, from three years of real stringing jobs"
   site-url: https://brandonlee-2002.github.io/Stringing-Lab
   favicon: favicon.svg
   image: charts/social-card.png
-  image-alt: "Bar chart of the sets of each string to stock for the next three months. AB is highest."
+  image-alt: "Bar chart of the share of customers with a combination no other customer has used. It rises with each detail."
   open-graph: true
   twitter-card:
     card-style: summary_large_image
@@ -26,6 +26,8 @@ website:
         href: index.qmd
       - text: Methods
         href: methods.qmd
+      - text: About me
+        href: index.qmd#about
     right:
       - text: Code
         href: https://github.com/Brandonlee-2002/Stringing-Lab
