@@ -13,9 +13,9 @@ By Brandon Lee. Data through {{< var data.last >}}.
 :::
 :::
 
-I string badminton rackets for local players and keep every job in a spreadsheet. I used it to work out what string to buy next, and how much I still rely on a few regulars. It covers {{< var data.jobs >}} jobs for {{< var data.customers >}} customers since {{< var data.first >}}.
+I string badminton rackets for local players and keep every job in a Google Sheet. I used it to work out what string to buy next, and how much I still rely on a few regulars. It covers {{< var data.jobs >}} jobs for {{< var data.customers >}} customers since {{< var data.first >}}.
 
-A job is one racket, and it uses one set of string. AB, Ex65 and the other names below are string models, which differ in feel and durability.
+A job is one racket, and it uses one set of string. AB, Ex65 and the other names below are string models, which differ in feeling, power, and durability.
 
 :::: {.chart}
 ### AB is the string to have on the shelf
