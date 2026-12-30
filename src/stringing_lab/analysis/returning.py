@@ -36,7 +36,7 @@ def analyze(conn: sqlite3.Connection) -> dict:
         ),
         "by_first_visit": {
             "2024": rate(returned(WINDOW, in_2024), len(in_2024)),
-            "2025_and_2026": rate(returned(WINDOW, since_2025), len(since_2025)),
+            "2025_and_later": rate(returned(WINDOW, since_2025), len(since_2025)),
         },
         "not_back_by_day_60_but_back_by_180": rate(back_later, not_back),
         "days_between_visits": gap_summary(visits),

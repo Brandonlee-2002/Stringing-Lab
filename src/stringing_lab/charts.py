@@ -4,12 +4,15 @@ Each chart is drawn twice, for laptops and for phones, so its text is the same r
 size on both. Titles live in the page, where they can wrap and be read aloud.
 """
 
+import logging
 from collections.abc import Callable
 from pathlib import Path
 
 import matplotlib
 
 matplotlib.use("svg")
+# The social card lists several fonts, and no computer has all of them.
+logging.getLogger("matplotlib.font_manager").setLevel(logging.ERROR)
 import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib.axes import Axes  # noqa: E402
 from matplotlib.figure import Figure  # noqa: E402

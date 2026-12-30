@@ -9,7 +9,7 @@ from math import sqrt
 
 import pandas as pd
 
-from stringing_lab.analysis.stats import OTHER, bootstrap_range, group_strings
+from stringing_lab.analysis.stats import OTHER, bootstrap_range, group_strings, has_reached
 from stringing_lab.db import analysis_queries as queries
 
 AHEAD = pd.Timedelta(weeks=13)
@@ -74,7 +74,8 @@ def finding_holds(result: dict) -> bool:
     """AB is now the most used string, and BG66U has a smaller share than in 2024."""
 
     def share(year: dict, string: str) -> float:
-        return next(row["share"] for row in year["strings"] if row["string"] == string)
+        # A string with fewer than 5 customers is in Other, with no share of its own.
+        return next((row["share"] for row in year["strings"] if row["string"] == string), 0)
 
     first, latest = result["years"][0], result["years"][-1]
     return latest["strings"][0]["string"] == "AB" and share(latest, "BG66U") < share(first, "BG66U")
@@ -84,6 +85,8 @@ def use_by_year(conn: sqlite3.Connection) -> list[dict]:
     first, last = queries.date_range(conn)
     years = []
     for year in range(first.year, last.year + 1):
+        if not has_reached(last, year, 12):
+            continue
         use = queries.string_use(
             conn, pd.Timestamp(year - 1, 12, 31), min(last, pd.Timestamp(year, 12, 31))
         )

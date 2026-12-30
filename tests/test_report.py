@@ -58,14 +58,35 @@ def test_report_stops_when_a_finding_no_longer_holds(tmp_path, results):
 
 
 def test_readme_finding_matches_the_results(results):
-    """The README can't ask for values by name, so check what is typed there."""
-    values = report.report_values(results)
+    """The README can't ask for values by name. `make report` rewrites it, so it must match."""
     readme = (ROOT / "README.md").read_text()
-    latest = values["year"]["y2026"]
-    assert f"about {values['stock']['AB']['expected']} sets" in readme
-    assert f"about {values['stock']['Ex65']['expected']}." in readme
-    assert (
-        f"{latest['busiest_count']} of {latest['customers']} customers brought"
-        f" {latest['busiest']} of jobs"
-    ) in readme
-    assert f"{values['data']['jobs']} jobs from {values['data']['customers']} customers" in readme
+    assert report.update_readme(readme, report.report_values(results)) == readme
+
+
+def test_readme_numbers_follow_the_results(results):
+    results["business_change"]["totals"] |= {"jobs": 700, "customers": 105}
+    results["business_change"]["last_date"] = "2027-02-03"
+    results["stock"]["stock"]["strings"][1] |= {"string": "BG65", "expected_sets": 14}
+    readme = (ROOT / "README.md").read_text()
+    changed = report.update_readme(readme, report.report_values(results))
+    assert "The data is 700 jobs from 105 customers, January 2024 to February 2027." in changed
+    assert "then BG65 with about 14.**" in changed
+    assert len(changed.splitlines()) == len(readme.splitlines())
+
+
+def test_readme_update_stops_when_a_line_is_missing(results):
+    with pytest.raises(ValueError, match="README"):
+        report.update_readme("Nothing here", report.report_values(results))
+
+
+def test_names_are_joined_in_words():
+    assert report.in_words(["AB"]) == "AB"
+    assert report.in_words(["AB", "BG65", "BG80"]) == "AB, BG65 and BG80"
+
+
+def test_report_stops_when_a_typed_sentence_is_no_longer_true(tmp_path, results):
+    results["stock"]["stock"]["strings"][0]["string"] = "BG65"
+    for name, result in results.items():
+        (tmp_path / f"{name}.json").write_text(json.dumps(result))
+    with pytest.raises(ValueError, match="AB is the string to stock first"):
+        report.build(tmp_path, tmp_path, tmp_path / "readme.svg")

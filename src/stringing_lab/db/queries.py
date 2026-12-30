@@ -111,5 +111,23 @@ def jobs_per_year(conn: sqlite3.Connection) -> list[sqlite3.Row]:
     ).fetchall()
 
 
+def latest_jobs(conn: sqlite3.Connection, after: str) -> sqlite3.Row:
+    """How many jobs there are, the newest date, and how many customers have jobs after a date."""
+    return conn.execute(
+        """
+        SELECT COUNT(*) AS jobs,
+               MAX(strung_on) AS last,
+               COUNT(DISTINCT customer_id) FILTER (WHERE strung_on > ?) AS new_customers
+        FROM jobs
+        """,
+        (after,),
+    ).fetchone()
+
+
+def customer_names(conn: sqlite3.Connection) -> list[str]:
+    """Only for checking that no name is about to be published. Never print these."""
+    return [row["name"] for row in conn.execute("SELECT name FROM customers")]
+
+
 def job_numbers(conn: sqlite3.Connection) -> list[int]:
     return [row["job_number"] for row in conn.execute("SELECT job_number FROM jobs")]

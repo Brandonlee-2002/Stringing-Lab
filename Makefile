@@ -1,7 +1,7 @@
 PYTHON ?= python3.12
 BIN := .venv/bin
 
-.PHONY: setup check import analyze report
+.PHONY: setup check import analyze report update
 
 setup:
 	$(PYTHON) -m venv .venv
@@ -21,3 +21,6 @@ analyze:
 report:
 	$(BIN)/python -m stringing_lab.report
 	quarto render report
+
+update:
+	@$(BIN)/python -m stringing_lab.update

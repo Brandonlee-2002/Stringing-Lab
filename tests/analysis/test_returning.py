@@ -48,7 +48,7 @@ def test_late_returns_are_counted_among_those_not_back_by_day_60(result):
 
 def test_customers_are_grouped_by_the_year_of_their_first_visit(result):
     groups = {years: counts(rate) for years, rate in result["by_first_visit"].items()}
-    assert groups == {"2024": (2, 2), "2025_and_2026": (1, 3)}
+    assert groups == {"2024": (2, 2), "2025_and_later": (1, 3)}
 
 
 def test_two_rackets_on_one_day_are_one_visit(add_jobs):

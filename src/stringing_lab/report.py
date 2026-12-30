@@ -6,12 +6,14 @@ The pages never contain a typed result. They ask for a value by name, such as
 
 import argparse
 import json
+import re
 import sys
 from datetime import date
 from html import escape
 from pathlib import Path
 
 from stringing_lab import charts
+from stringing_lab.wording import broken_claims
 
 QUESTIONS = ("business_change", "stock", "returning", "demand")
 RESULT_FILES = (*QUESTIONS, "data_quality")
@@ -24,6 +26,15 @@ def percent(share: float) -> str:
 def long_date(text: str) -> str:
     day = date.fromisoformat(text)
     return f"{day:%B} {day.day}, {day.year}"
+
+
+def long_month(text: str) -> str:
+    return f"{date.fromisoformat(f'{text}-01'):%B %Y}"
+
+
+def in_words(names: list[str]) -> str:
+    """["AB", "BG65", "BG80"] becomes "AB, BG65 and BG80"."""
+    return " and ".join([", ".join(names[:-1]), names[-1]] if len(names) > 1 else names)
 
 
 def rate_values(rate: dict) -> dict:
@@ -69,6 +80,7 @@ def report_values(results: dict[str, dict]) -> dict:
     )
     past = stock["past_forecasts"]
     absent = change["absent_in_2025"]
+    to_stock = [row for row in stock["stock"]["strings"] if row["string"] != "Other"]
     return {
         "data": {
             "jobs": change["totals"]["jobs"],
@@ -76,12 +88,15 @@ def report_values(results: dict[str, dict]) -> dict:
             "dated": change["totals"]["dated_jobs"],
             "first": long_date(change["first_date"]),
             "last": long_date(change["last_date"]),
+            "first_month": long_month(change["first_date"][:7]),
+            "last_month": long_month(change["last_date"][:7]),
         },
         "quality": {
             "rows": f"{quality['rows']:,}",
             "empty": f"{quality['empty_rows']:,}",
             "found": quality["jobs_found"],
             "rejected": quality["jobs_rejected"],
+            "times": f"{quality['rows'] / quality['jobs_found']:.1f}",
         },
         "year": years,
         "half": {
@@ -98,6 +113,9 @@ def report_values(results: dict[str, dict]) -> dict:
             "through": long_date(stock["stock"]["through"]),
             "total": stock["stock"]["expected_sets_in_total"],
             "others": ", ".join(stock["stock"]["strings_in_other"]),
+            "names": in_words([row["string"] for row in to_stock]),
+            "count": len(to_stock),
+            "second": {"name": to_stock[1]["string"], "expected": to_stock[1]["expected_sets"]},
             **{
                 row["string"]: {
                     "expected": row["expected_sets"],
@@ -137,7 +155,7 @@ def report_values(results: dict[str, dict]) -> dict:
             "late": rate_values(returning["not_back_by_day_60_but_back_by_180"]),
             "share_by_60": percent(within["60"]["count"] / within["180"]["count"]),
             "first_2024": rate_values(returning["by_first_visit"]["2024"]),
-            "first_later": rate_values(returning["by_first_visit"]["2025_and_2026"]),
+            "first_later": rate_values(returning["by_first_visit"]["2025_and_later"]),
         },
         "gaps": {
             "visits": returning["days_between_visits"]["visits"],
@@ -156,6 +174,8 @@ def report_values(results: dict[str, dict]) -> dict:
             "covered": demand["jobs_per_month"]["range_check"]["covered"],
             "checked": demand["jobs_per_month"]["range_check"]["checked"],
             "forecasts": demand["months_forecast"],
+            "first": long_month(demand["first_forecast"]),
+            "last": long_month(demand["last_forecast"]),
             "miss": misses["average_of_last_3_months"],
             "miss_all": misses["average_of_all_earlier_months"],
             "miss_year": misses["same_month_last_year"],
@@ -220,7 +240,31 @@ def picture(name: str, alt: str) -> str:
     )
 
 
-def build(results_folder: Path, report_folder: Path, readme_chart: Path) -> None:
+def update_readme(text: str, values: dict) -> str:
+    """Rewrite the two README lines that hold results. GitHub can't fill them in for us."""
+    data, stock, latest = values["data"], values["stock"], values["year"]["y2026"]
+    lines = {
+        r"\*\*Stock AB first: .*": (
+            f"**Stock AB first: about {stock['AB']['expected']} sets for the next three months,"
+            f" then {stock['second']['name']} with about {stock['second']['expected']}.**"
+            " The business still depends on its regulars: in 2026,"
+            f" {latest['busiest_count']} of {latest['customers']} customers brought"
+            f" {latest['busiest']} of jobs."
+        ),
+        r"The data is \d+ jobs from \d+ customers, .*?\.": (
+            f"The data is {data['jobs']} jobs from {data['customers']} customers,"
+            f" {data['first_month']} to {data['last_month']}."
+        ),
+    }
+    for pattern, line in lines.items():
+        text, found = re.subn(f"^{pattern}", lambda _, line=line: line, text, flags=re.MULTILINE)
+        if found != 1:
+            raise ValueError(f"Expected one README line like: {line}")
+    return text
+
+
+def build(results_folder: Path, report_folder: Path, readme_chart: Path) -> dict:
+    """Write everything the pages read, and return the values."""
     results = {
         name: json.loads((results_folder / f"{name}.json").read_text(encoding="utf-8"))
         for name in RESULT_FILES
@@ -235,6 +279,13 @@ def build(results_folder: Path, report_folder: Path, readme_chart: Path) -> None
             "The data no longer supports the wording of the report. "
             f"Rewrite the section for: {', '.join(changed)}"
         )
+    broken = broken_claims(results)
+    if broken:
+        raise ValueError(
+            "These sentences in the report are no longer true:\n"
+            + "\n".join(f"  - {claim}" for claim in broken)
+            + "\nRewrite them in report/, and their checks in src/stringing_lab/wording.py."
+        )
 
     folder = report_folder / "charts"
     folder.mkdir(exist_ok=True)
@@ -245,8 +296,10 @@ def build(results_folder: Path, report_folder: Path, readme_chart: Path) -> None
     charts.save_social_card(results["stock"], folder / "social-card.png")
     charts.save_readme_chart(results["stock"], readme_chart)
     # Quarto reads this file by name. JSON is valid YAML.
-    values = json.dumps(report_values(results), indent=2)
-    (report_folder / "_variables.yml").write_text(values + "\n", encoding="utf-8")
+    values = report_values(results)
+    text = json.dumps(values, indent=2) + "\n"
+    (report_folder / "_variables.yml").write_text(text, encoding="utf-8")
+    return values
 
 
 def main() -> int:
@@ -254,9 +307,12 @@ def main() -> int:
     parser.add_argument("--results", type=Path, default=Path("results"))
     parser.add_argument("--report", type=Path, default=Path("report"))
     parser.add_argument("--readme-chart", type=Path, default=Path("docs/stock-chart.svg"))
+    parser.add_argument("--readme", type=Path, default=Path("README.md"))
     args = parser.parse_args()
     try:
-        build(args.results, args.report, args.readme_chart)
+        values = build(args.results, args.report, args.readme_chart)
+        readme = update_readme(args.readme.read_text(encoding="utf-8"), values)
+        args.readme.write_text(readme, encoding="utf-8")
     except ValueError as error:
         print(error, file=sys.stderr)
         return 1

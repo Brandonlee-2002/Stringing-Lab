@@ -28,7 +28,7 @@ def test_string_shares_by_year(add_jobs):
     conn = add_jobs(
         *((customer, "2024-05-01", "BG80") for customer in EVERYONE),
         *((customer, "2024-12-31", "AB") for customer in EVERYONE),
-        *((customer, "2025-01-01", "AB") for customer in EVERYONE),
+        *((customer, "2025-12-01", "AB") for customer in EVERYONE),
     )
     first, second = stock.use_by_year(conn)
     assert first == {
@@ -40,6 +40,23 @@ def test_string_shares_by_year(add_jobs):
         ],
     }
     assert second["strings"] == [{"string": "AB", "jobs": 5, "customers": 5, "share": 1.0}]
+
+
+def test_an_unfinished_year_has_no_string_shares(add_jobs):
+    # One customer in January would otherwise stop the whole analysis.
+    conn = add_jobs(
+        *((customer, "2024-12-31", "AB") for customer in EVERYONE),
+        ("A", "2025-01-02", "AB"),
+    )
+    assert [year["year"] for year in stock.use_by_year(conn)] == [2024]
+
+
+def test_finding_can_be_checked_when_a_string_is_folded_into_other():
+    def year(**shares):
+        return {"strings": [{"string": name, "share": share} for name, share in shares.items()]}
+
+    result = {"years": [year(BG66U=0.3, Other=0.7), year(AB=0.4, Other=0.6)]}
+    assert stock.finding_holds(result) is True
 
 
 def weekly_jobs(weeks, string="BG80"):

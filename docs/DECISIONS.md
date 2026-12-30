@@ -93,3 +93,19 @@ Each entry gives the choice, the alternative, why, and what would change our min
 - **Why:** the headings look the same everywhere, and opening the report contacts no other company. Archivo's license allows this and is kept beside the font.
 - **Cost:** one 93 KB file.
 - **Would change our mind:** needing several more fonts.
+
+## One command publishes a new spreadsheet, after a yes
+
+- **Alternatives:** publish whenever the file changes, or have GitHub build from the spreadsheet.
+- **Why:** the spreadsheet holds real names, so the work has to happen on Brandon's computer. Publishing can't be fully undone, so the command shows what will change and waits for a `y`.
+- **Detail:** numbers update themselves, but sentences don't. `wording.py` lists the claims typed in the report, and the build stops when one is no longer true.
+- **Detail:** the command waits until 5 customers have new jobs. The difference between two published versions is a figure too, and it could describe one person.
+- **Cost:** a changed finding needs someone to rewrite a sentence before the site can update.
+- **Would change our mind:** updating so often that the question becomes a habit, not a check.
+
+## Unfinished periods are left out of comparisons
+
+- **Alternative:** show the current year as soon as it has a job.
+- **Why:** a year with one week of jobs looks like a collapse next to a full year, and can describe a few customers. A year, half or quarter is listed once the data reaches its final month. Totals, stock, return rates and monthly forecasts still use every job.
+- **Cost:** 2027 stays out of the yearly tables until December 2027.
+- **Would change our mind:** comparing the same months of each year instead.

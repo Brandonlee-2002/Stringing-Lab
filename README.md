@@ -40,11 +40,24 @@ The real spreadsheet contains customer names, so it is not in this repo and neit
 
 Install [Quarto](https://quarto.org/docs/get-started/), then run `make report`. It builds the site in `report/_site/` from `results/`, so it works without the private data. It also redraws the chart above. GitHub Actions publishes the site after each merge to `main`.
 
+## Update the live site
+
+Save the new spreadsheet export over `data/stringing-data.csv`, then run `make update`. It needs the [GitHub CLI](https://cli.github.com/), signed in. The command:
+
+1. imports the spreadsheet, answers the questions again and builds the site
+2. stops, changing nothing online, if a job was rejected, a date is in the future, jobs have gone missing, a customer's name appears in the results, a test fails, or a sentence in the report is no longer true
+3. shows what would change and asks before publishing
+4. opens a pull request, merges it once the checks pass, and confirms the live site shows the new data
+
+It also waits until at least 5 customers have new jobs. Otherwise, comparing the site before and after would show what one person had strung.
+
 ## Where things are
 
 - `src/stringing_lab/importer/`: reads the CSV and applies the correction rules
 - `src/stringing_lab/db/`: tables and SQL
 - `src/stringing_lab/analysis/`: one module per question
+- `src/stringing_lab/wording.py`: checks that the sentences in the report are still true
+- `src/stringing_lab/update.py`: publishes a new spreadsheet
 - `results/`: the answers
 - `report/`: the report pages
 - `docs/DECISIONS.md`: why it is built this way
