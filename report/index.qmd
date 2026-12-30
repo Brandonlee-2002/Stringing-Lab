@@ -148,6 +148,6 @@ The spreadsheet also shows what people chose, not why. It has no skill level, so
 
 ## About me {#about}
 
-I'm Brandon Lee, a data science student at San José State University. I also run the stringing business in this report, so I kept the records myself and I'm the one who has to decide what to buy next.
+I'm Brandon Lee, a data science graduate at San José State University. I have been stringing for 4+ years now and I have strung for an assortment of players at Synergy Academy. I also run the stringing business in this report, so I kept the records myself and I'm the one who has to decide what to buy next. I decided to create this project to showcase the data behind badminton stringing with the knowledge I gained at SJSU.
 
-You can find me on [LinkedIn](https://www.linkedin.com/in/brandon-lee-sjsu/) and [GitHub](https://github.com/Brandonlee-2002).
+You can find me on [LinkedIn](https://www.linkedin.com/in/brandon-lee-sjsu/) and [GitHub](https://github.com/Brandonlee-2002). My stringing business is on [Instagram](https://www.instagram.com/rgn.strings/).
