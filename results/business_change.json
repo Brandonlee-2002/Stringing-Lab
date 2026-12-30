@@ -1,11 +1,11 @@
 {
   "question": "How has the business changed?",
   "first_date": "2024-01-15",
-  "last_date": "2026-12-22",
+  "last_date": "2026-12-29",
   "totals": {
-    "jobs": 647,
+    "jobs": 649,
     "customers": 98,
-    "dated_jobs": 642
+    "dated_jobs": 647
   },
   "years": [
     {
@@ -30,13 +30,13 @@
     },
     {
       "year": 2026,
-      "jobs": 264,
+      "jobs": 269,
       "active_customers": 57,
       "new_customers": 33,
-      "jobs_per_active_customer": 4.6,
-      "top_10_share": 0.549,
+      "jobs_per_active_customer": 4.7,
+      "top_10_share": 0.543,
       "busiest_30_percent_customers": 17,
-      "busiest_30_percent_share": 0.686
+      "busiest_30_percent_share": 0.684
     }
   ],
   "year_to_year": [
@@ -56,10 +56,10 @@
       "customers": 45,
       "customers_active_next_year": 23,
       "jobs": 151,
-      "jobs_next_year": 118,
+      "jobs_next_year": 120,
       "top_10": {
         "jobs": 89,
-        "jobs_next_year": 68
+        "jobs_next_year": 69
       }
     }
   ],
@@ -96,8 +96,8 @@
     },
     {
       "half_year": "2026 H2",
-      "jobs": 135,
-      "customers": 43
+      "jobs": 140,
+      "customers": 44
     }
   ],
   "quarters": [
@@ -158,8 +158,8 @@
     },
     {
       "quarter": "2026 Q4",
-      "jobs": 68,
-      "customers": 32
+      "jobs": 73,
+      "customers": 33
     }
   ],
   "notes": [
