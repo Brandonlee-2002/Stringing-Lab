@@ -33,16 +33,9 @@ def add(conn):
     return add_jobs
 
 
-def test_new_jobs_from_five_customers_can_be_published(add):
-    conn = add(*((name, "2027-01-05") for name in "ABCDE"))
+def test_one_new_job_is_enough_to_publish(add):
+    conn = add(("A", "2026-12-22"), ("B", "2027-01-05"))
     assert update.data_problems(conn, published(), TODAY) == []
-
-
-def test_new_jobs_from_four_customers_must_wait(add):
-    # E's job is from the last day already published, so it isn't new.
-    conn = add(*((name, "2027-01-05") for name in "ABCDA"), ("E", "2026-12-22"))
-    [problem] = update.data_problems(conn, published(), TODAY)
-    assert "Fewer than 5 customers" in problem
 
 
 def test_a_future_date_stops_the_update(add):
@@ -91,3 +84,11 @@ def test_no_answer_means_no(monkeypatch):
     assert update.confirmed() is False
     monkeypatch.setattr("builtins.input", lambda _: "y")
     assert update.confirmed() is True
+
+
+def test_the_pull_request_link_is_found_among_other_lines():
+    link = "https://github.com/someone/repo/pull/12"
+    output = f"{link}\nhint: to wait for this, use:\n    gh event listen --resource {link}"
+    assert update.first_link(output) == link
+    with pytest.raises(update.Stop, match="link"):
+        update.first_link("hint: nothing here")
