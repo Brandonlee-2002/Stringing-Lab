@@ -9,12 +9,13 @@ import sqlite3
 
 import pandas as pd
 
-from stringing_lab.analysis.stats import SMALLEST_GROUP
+from stringing_lab.analysis.stats import SMALLEST_GROUP, bootstrap_range, has_reached
 from stringing_lab.db import analysis_queries as queries
 
 SETUP = ["racket", "string", "tension"]
 SHUFFLES = 200
 JOBS_TO_JUDGE_HABITS = 5
+TIGHT = 28  # pounds
 
 
 def analyze(conn: sqlite3.Connection) -> dict:
@@ -48,6 +49,7 @@ def analyze(conn: sqlite3.Connection) -> dict:
             for pounds, customers in tensions.items()
             if customers >= SMALLEST_GROUP
         ],
+        "tension_by_year": tension_by_year(jobs),
         "customers_with_5_or_more_jobs": {
             "customers": len(habits),
             "customers_within_1_pound": int((habits["highest"] - habits["lowest"] <= 1).sum()),
@@ -58,6 +60,7 @@ def analyze(conn: sqlite3.Connection) -> dict:
             " Counting only each customer's latest setup removes that advantage.",
             "Many combinations are possible, so some would be one of a kind by chance. The random"
             " figure deals the same strings and tensions out to the same rackets.",
+            "Tension by year averages each customer first, so regulars count once.",
             "A tension used by fewer than 5 customers is not listed.",
         ],
     }
@@ -66,6 +69,30 @@ def analyze(conn: sqlite3.Connection) -> dict:
 def finding_holds(result: dict) -> bool:
     """At least 9 in 10 customers have a setup of their own."""
     return result["customers_with_their_own"]["racket_string_and_tension"]["rate"] >= 0.9
+
+
+def tension_by_year(jobs: pd.DataFrame) -> list[dict]:
+    """The average customer's tension each year, and how many string at 28 pounds or more."""
+    dated = jobs.dropna(subset="strung_on")
+    last = dated["strung_on"].max()
+    years = []
+    for year, group in dated.groupby(dated["strung_on"].dt.year):
+        if not has_reached(last, year, 12):
+            continue
+        own = group.groupby("customer_id")["tension"].mean()
+        low, high = bootstrap_range(own.tolist(), lambda drawn: sum(drawn) / len(drawn))
+        years.append(
+            {
+                "year": int(year),
+                "customers": len(own),
+                "average": round(float(own.mean()), 1),
+                "low": round(low, 1),
+                "high": round(high, 1),
+                "customers_under_28_pounds": int((own < TIGHT).sum()),
+                "customers_at_28_or_more": int((own >= TIGHT).sum()),
+            }
+        )
+    return years
 
 
 def share(count: int, total: int) -> dict:

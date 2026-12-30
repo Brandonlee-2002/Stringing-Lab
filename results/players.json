@@ -56,6 +56,35 @@
       "customers": 6
     }
   ],
+  "tension_by_year": [
+    {
+      "year": 2024,
+      "customers": 33,
+      "average": 27.5,
+      "low": 27.0,
+      "high": 27.9,
+      "customers_under_28_pounds": 15,
+      "customers_at_28_or_more": 18
+    },
+    {
+      "year": 2025,
+      "customers": 45,
+      "average": 26.8,
+      "low": 26.6,
+      "high": 27.1,
+      "customers_under_28_pounds": 34,
+      "customers_at_28_or_more": 11
+    },
+    {
+      "year": 2026,
+      "customers": 57,
+      "average": 26.9,
+      "low": 26.6,
+      "high": 27.3,
+      "customers_under_28_pounds": 40,
+      "customers_at_28_or_more": 17
+    }
+  ],
   "customers_with_5_or_more_jobs": {
     "customers": 33,
     "customers_within_1_pound": 17,
@@ -64,6 +93,7 @@
   "notes": [
     "Someone with more jobs has more chances to use a combination nobody else has. Counting only each customer's latest setup removes that advantage.",
     "Many combinations are possible, so some would be one of a kind by chance. The random figure deals the same strings and tensions out to the same rackets.",
+    "Tension by year averages each customer first, so regulars count once.",
     "A tension used by fewer than 5 customers is not listed."
   ],
   "holds": true,

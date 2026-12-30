@@ -47,6 +47,32 @@ Customers who have used each tension. One customer can count at more than one. T
 
 Players also tend to stay close to what they had. On {{< var reuse.count >}} of {{< var reuse.total >}} repeat visits ({{< var reuse.rate >}}, likely range {{< var reuse.low >}} to {{< var reuse.high >}}), the customer used a string from the visit before. Of the {{< var habits.customers >}} customers with at least 5 jobs, {{< var habits.one_pound >}} have stayed within one pound the whole time, and {{< var habits.one_string >}} have never changed string.
 
+## My growth is in players under 28 pounds {#who}
+
+Tension is a rough guide to the kind of player I'm stringing for. Tighter strings usually suit experienced players with a fast swing, and looser ones are more forgiving.
+
+The average customer was at {{< var tension.y2024.average >}} pounds in 2024, {{< var tension.y2025.average >}} in 2025 and {{< var tension.y2026.average >}} in 2026. That's a small change, and the ranges overlap, so I wouldn't read much into the average alone.
+
+:::: {.chart}
+### The average customer strings a little looser than in 2024
+
+Average tension per customer, counting each person once a year. {{< var tension.y2024.customers >}}, {{< var tension.y2025.customers >}} and {{< var tension.y2026.customers >}} customers. Shaded bars show the 95% range, and the scale doesn't start at zero.
+
+{{< include charts/_tension_by_year.qmd >}}
+::::
+
+Splitting customers into two groups shows what's behind it. The group at 28 pounds or more is about the size it was, with {{< var tension.y2024.tight >}} people in 2024 and {{< var tension.y2026.tight >}} in 2026. The group under 28 went from {{< var tension.y2024.under >}} to {{< var tension.y2026.under >}}.
+
+:::: {.chart}
+### Customers under 28 pounds account for the growth
+
+Customers by their average tension each year.
+
+{{< include charts/_loose_and_tight.qmd >}}
+::::
+
+So in 2026 I mostly strung for players under 28 pounds, and that's the group that has grown.
+
 ## AB has replaced BG66U as the most used string {#stock}
 
 BG66U was {{< var share.y2024.BG66U.share >}} of jobs in 2024 ({{< var share.y2024.BG66U.jobs >}} of {{< var year.y2024.jobs >}}) and {{< var share.y2026.BG66U.share >}} in 2026 ({{< var share.y2026.BG66U.jobs >}} of {{< var year.y2026.jobs >}}). AB went the other way. Fewer than 5 customers used it in either 2024 or 2025, but in 2026 it had {{< var share.y2026.AB.jobs >}} jobs from {{< var share.y2026.AB.customers >}} customers.
@@ -104,10 +130,11 @@ With {{< var month.forecasts >}} months to test on, its lead over the average of
 ## Recommendations {#recommendations}
 
 1. Keep each player's last racket, string and tension on hand, and start the next job from it. With {{< var setup.different.setups >}} setups so far, there's no default that fits most people.
-2. Keep {{< var stock.names >}} in stock, in that order, using the estimates above minus what is already on the shelf. Buy anything else when someone asks for it. Together, the other strings need about {{< var stock.Other.expected >}} sets.
-3. Message new customers who haven't come back after two months, and write down who returns. The data says when to try, not whether a message works.
-4. Start recording drop-off and pickup dates, prices, machine downtime and jobs turned away.
-5. Redo the monthly plan from the latest three months.
+2. Aim new offers at players under 28 pounds, who were {{< var tension.y2026.under >}} of my {{< var tension.y2026.customers >}} customers in 2026. Ask the {{< var tension.y2026.tight >}} at 28 or more what would bring in more players like them, since that group hasn't grown.
+3. Keep {{< var stock.names >}} in stock, in that order, using the estimates above minus what is already on the shelf. Buy anything else when someone asks for it. Together, the other strings need about {{< var stock.Other.expected >}} sets.
+4. Message new customers who haven't come back after two months, and write down who returns. The data says when to try, not whether a message works.
+5. Start recording drop-off and pickup dates, prices, machine downtime and jobs turned away.
+6. Redo the monthly plan from the latest three months.
 
 ## Limits {#limits}
 
@@ -115,7 +142,7 @@ There are no prices in the spreadsheet, so I can't say which strings or customer
 
 Some of the variety is down to chance. With this many rackets and strings to choose from, dealing the same strings and tensions out at random would still leave about {{< var setup.random >}} customers with a setup of their own. And with more customers, more of them would match.
 
-The spreadsheet also shows what people chose, not why.
+The spreadsheet also shows what people chose, not why. It has no skill level, so using tension as a guide to the kind of player is my judgment.
 
 [How this was done](methods.qmd) has the cleaning rules, definitions and tests.
 

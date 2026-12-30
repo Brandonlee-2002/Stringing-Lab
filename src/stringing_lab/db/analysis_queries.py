@@ -138,13 +138,15 @@ def setups(conn: sqlite3.Connection) -> pd.DataFrame:
     """The racket, string and tension of every job, oldest first. Jobs with no date go last."""
     return pd.read_sql_query(
         """
-        SELECT jobs.customer_id, rackets.name AS racket, strings.name AS string, jobs.tension
+        SELECT jobs.customer_id, rackets.name AS racket, strings.name AS string, jobs.tension,
+               jobs.strung_on
         FROM jobs
         JOIN rackets ON rackets.id = jobs.racket_id
         JOIN strings ON strings.id = jobs.string_id
         ORDER BY jobs.strung_on IS NULL, jobs.strung_on, jobs.job_number
         """,
         conn,
+        parse_dates=["strung_on"],
     )
 
 

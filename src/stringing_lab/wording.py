@@ -25,6 +25,10 @@ def most_used_tensions(results: Results) -> list[dict]:
     return sorted(results["players"]["tensions"], key=lambda row: row["customers"], reverse=True)
 
 
+def tension(results: Results, year: int) -> dict:
+    return next(row for row in results["players"]["tension_by_year"] if row["year"] == year)
+
+
 def extra_miss(results: Results, method: str) -> dict:
     rows = results["demand"]["methods"]
     return next(row["extra_miss_compared_with_best"] for row in rows if row["method"] == method)
@@ -58,6 +62,22 @@ CLAIMS: dict[str, Callable[[Results], bool]] = {
     ),
     "26, 27 and 28 pounds are the three most common tensions": lambda r: (
         {row["pounds"] for row in most_used_tensions(r)[:3]} == {26, 27, 28}
+    ),
+    "The average customer strings looser than in 2024, though the ranges overlap": lambda r: (
+        max(tension(r, 2025)["average"], tension(r, 2026)["average"]) < tension(r, 2024)["average"]
+        and tension(r, 2026)["high"] >= tension(r, 2024)["low"]
+    ),
+    "Customers under 28 pounds grew every year": lambda r: (
+        tension(r, 2024)["customers_under_28_pounds"]
+        < tension(r, 2025)["customers_under_28_pounds"]
+        < tension(r, 2026)["customers_under_28_pounds"]
+    ),
+    "About as many customers string at 28 pounds or more as in 2024": lambda r: (
+        abs(
+            tension(r, 2026)["customers_at_28_or_more"]
+            - tension(r, 2024)["customers_at_28_or_more"]
+        )
+        <= 3
     ),
     "AB is the string to stock first": lambda r: (
         r["stock"]["stock"]["strings"][0]["string"] == "AB"

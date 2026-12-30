@@ -88,3 +88,31 @@ def test_random_dealing_changes_nothing_when_every_job_is_the_same_string(add_se
         add_setups(("A", "R1", "AB", 27), ("B", "R2", "AB", 27), ("C", "R2", "AB", 27))
     )
     assert result["own_setup_if_dealt_at_random"] == 1
+
+
+def test_tension_by_year_counts_each_customer_once(conn):
+    # 2024: A averages 27 over three jobs, B is at 28. 2025 stops in March, so it is left out.
+    rows = [
+        ("A", "2024-01-01", 26),
+        ("A", "2024-02-01", 27),
+        ("A", "2024-03-01", 28),
+        ("B", "2024-12-01", 28),
+        ("B", "2025-03-01", 20),
+        ("C", None, 20),
+    ]
+    for number, (customer, strung_on, tension) in enumerate(rows, start=1):
+        queries.insert_job(
+            conn,
+            job_number=number,
+            customer=customer,
+            racket="R1",
+            string="AB",
+            tension=tension,
+            status="picked_up",
+            strung_on=strung_on,
+            is_paid=True,
+        )
+    [year] = players.analyze(conn)["tension_by_year"]
+    assert (year["year"], year["customers"], year["average"]) == (2024, 2, 27.5)
+    assert (year["low"], year["high"]) == (27.0, 28.0)
+    assert (year["customers_under_28_pounds"], year["customers_at_28_or_more"]) == (1, 1)

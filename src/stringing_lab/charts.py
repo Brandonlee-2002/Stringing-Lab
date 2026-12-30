@@ -152,6 +152,57 @@ def tensions(result: dict, phone: bool) -> Figure:
     return figure
 
 
+def tension_by_year(result: dict, phone: bool) -> Figure:
+    """The average customer's tension each year, with the 95% range."""
+    rows = result["tension_by_year"]
+    figure, axes = new_figure(phone, 270)
+    places = range(len(rows))
+    for place, row in enumerate(rows):
+        axes.plot([place] * 2, [row["low"], row["high"]], color=ACCENT, linewidth=5, alpha=0.3)
+        # Up and to the right, clear of both the line and the range.
+        axes.annotate(
+            f"{row['average']} lb",
+            (place, row["average"]),
+            (9, 9),
+            textcoords="offset points",
+            weight="bold",
+        )
+    axes.plot(
+        places, [row["average"] for row in rows], "o-", color=ACCENT, linewidth=2, markersize=9
+    )
+    axes.set_xticks(places, [str(row["year"]) for row in rows])
+    axes.set_xlim(-0.3, len(rows) - (0.5 if phone else 0.6))
+    ticks = range(int(min(row["low"] for row in rows)), int(max(row["high"] for row in rows)) + 2)
+    axes.set_yticks(ticks, [f"{pounds} lb" for pounds in ticks], color=SOFT)
+    axes.set_ylim(ticks[0], ticks[-1])
+    axes.grid(axis="y", color=GRID, linewidth=0.75)
+    axes.set_axisbelow(True)
+    return figure
+
+
+def loose_and_tight(result: dict, phone: bool) -> Figure:
+    """Customers under 28 pounds and at 28 or more, side by side for each year."""
+    rows = result["tension_by_year"]
+    figure, axes = new_figure(phone, 290)
+    kinds = [
+        ("customers_under_28_pounds", "Under\n28 lb", ACCENT, -0.2),
+        ("customers_at_28_or_more", "28 lb\nor more", CONTEXT, 0.2),
+    ]
+    top = max(row[key] for row in rows for key, *_ in kinds)
+    for key, name, color, side in kinds:
+        for place, row in enumerate(rows):
+            axes.bar(place + side, row[key], width=0.36, color=color)
+            axes.text(place + side, row[key] + top * 0.02, row[key], ha="center", weight="bold")
+        # Name each group once, above its first bar.
+        size = 8 if phone else None
+        height = rows[0][key] + top * 0.1
+        axes.text(side, height, name, ha="center", color=SOFT, fontsize=size)
+    axes.set_xticks(range(len(rows)), [str(row["year"]) for row in rows])
+    axes.set_ylim(0, top * 1.12)
+    axes.set_yticks([])
+    return figure
+
+
 def stock(result: dict, phone: bool) -> Figure:
     """Expected sets of each string, with the likely range."""
     rows = result["stock"]["strings"]

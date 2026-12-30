@@ -95,6 +95,17 @@ def report_values(results: dict[str, dict]) -> dict:
             "random": players["own_setup_if_dealt_at_random"],
             "different": players["different"],
         },
+        "tension": {
+            f"y{row['year']}": {
+                "average": row["average"],
+                "low": row["low"],
+                "high": row["high"],
+                "customers": row["customers"],
+                "under": row["customers_under_28_pounds"],
+                "tight": row["customers_at_28_or_more"],
+            }
+            for row in players["tension_by_year"]
+        },
         "habits": {
             "customers": habits["customers"],
             "one_pound": habits["customers_within_1_pound"],
@@ -198,6 +209,17 @@ def alt_texts(results: dict[str, dict]) -> dict[str, str]:
         ),
         "tensions": "Customers who have used each tension: "
         + ", ".join(f"{row['pounds']:g} pounds {row['customers']}" for row in players["tensions"]),
+        "tension_by_year": "Average tension per customer: "
+        + ", ".join(
+            f"{row['year']} {row['average']} pounds (range {row['low']} to {row['high']})"
+            for row in players["tension_by_year"]
+        ),
+        "loose_and_tight": "Customers by average tension: "
+        + "; ".join(
+            f"{row['year']}, {row['customers_under_28_pounds']} under 28 pounds and"
+            f" {row['customers_at_28_or_more']} at 28 or more"
+            for row in players["tension_by_year"]
+        ),
         "string_shares": f"Share of jobs by string. {shares}",
         "returns": "New customers who had returned: "
         + ", ".join(
@@ -215,6 +237,8 @@ CHARTS = {
     "stock": (charts.stock, "stock"),
     "own_setups": (charts.own_setups, "players"),
     "tensions": (charts.tensions, "players"),
+    "tension_by_year": (charts.tension_by_year, "players"),
+    "loose_and_tight": (charts.loose_and_tight, "players"),
     "string_shares": (charts.string_shares, "stock"),
     "returns": (charts.returns, "returning"),
     "forecast_misses": (charts.forecast_misses, "demand"),
