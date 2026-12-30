@@ -247,7 +247,7 @@ def update_readme(text: str, values: dict) -> str:
         r"\*\*Stock AB first: .*": (
             f"**Stock AB first: about {stock['AB']['expected']} sets for the next three months,"
             f" then {stock['second']['name']} with about {stock['second']['expected']}.**"
-            " The business still depends on its regulars: in 2026,"
+            " The business still leans on its regulars: in 2026,"
             f" {latest['busiest_count']} of {latest['customers']} customers brought"
             f" {latest['busiest']} of jobs."
         ),

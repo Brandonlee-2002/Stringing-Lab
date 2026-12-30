@@ -7,13 +7,13 @@ description-meta: "How the stringing records were cleaned, defined, forecast and
 
 ## The data
 
-The source is a spreadsheet Brandon kept while running the business. It has {{< var data.jobs >}} jobs for {{< var data.customers >}} customers.
+The source is the spreadsheet I keep for the business. It has {{< var data.jobs >}} jobs for {{< var data.customers >}} customers.
 
-The spreadsheet holds real names, so it stays on Brandon's computer. This page is built only from grouped results.
+The spreadsheet holds real names, so it stays on my computer. This site is built only from grouped results.
 
 ### What the data looks like
 
-Each row is one job. **These four rows are invented** to show the format, because real rows could identify a customer even without a name.
+Each row is one job. These four rows are invented to show the format, because a real row could identify a customer even without a name.
 
 ::: {.swipe}
 Swipe the table sideways to see every column.
@@ -28,9 +28,9 @@ Swipe the table sideways to see every column.
 | 1004 | 3/9/2026 | Customer C | Racket Z | BG66U | 25 | No | No |
 :::
 
-**Tension** is how tightly the string is pulled, in pounds. The first two rows are two jobs but one visit, because they share a customer and a date.
+Tension is how tightly the string is pulled, in pounds. The first two rows are two jobs but one visit, because they share a customer and a date.
 
-The real data, grouped by year. **New** counts first-time customers, and **jobs each** is the average per customer:
+The real data, grouped by year. "New" counts first-time customers, and "jobs each" is the average per customer.
 
 ::: {.table-scroll}
 | Year | Jobs | Customers | New | Jobs each |
@@ -57,13 +57,11 @@ Most rows are an empty template waiting for future jobs. Counting them would mak
 
 ## Cleaning
 
-An import program reads the spreadsheet into a database and checks every row. Each problem has a written rule:
+A program reads the spreadsheet into a database and checks every row against written rules.
 
-- **Confirmed typos are corrected.** Examples are one misspelled string name and five dates with the wrong year. The original value is kept beside the correction. Those two are now fixed in the spreadsheet as well, but the rules stay in case an old copy comes back.
-- **Impossible dates and repeated job numbers are rejected** and reported. The program never guesses a date.
-- **Odd but possible dates are kept** with a warning.
+It corrects typos I've confirmed, such as one misspelled string and five dates with the wrong year, and keeps the original value beside the correction. It rejects impossible dates and repeated job numbers rather than guessing. Dates that are odd but possible are kept with a warning. The database refuses the same mistakes on its own, as a second check.
 
-The database refuses the same mistakes on its own, as a second check. The number of corrections isn't published, because it describes fewer than 5 customers.
+I don't publish the number of corrections, because it describes fewer than 5 customers.
 
 ## Definitions
 
@@ -78,7 +76,7 @@ The database refuses the same mistakes on its own, as a second check. The number
 
 Every forecast was tested on the past, using only what was known at the time, and compared with simpler methods.
 
-**String stock.** The estimate is half of the last 26 weeks' use, because the next 13 weeks are half as long. The tests covered {{< var stock_check.periods >}} past 13-week periods and {{< var stock_check.forecasts >}} forecasts:
+The stock estimate is half of the last 26 weeks' use, because the next 13 weeks are half as long. The tests covered {{< var stock_check.periods >}} past 13-week periods and {{< var stock_check.forecasts >}} forecasts:
 
 ::: {.table-scroll}
 | Method | Average miss, sets per string |
@@ -88,9 +86,9 @@ Every forecast was tested on the past, using only what was known at the time, an
 | Average of all earlier weeks | {{< var stock_check.miss_all >}} |
 :::
 
-**Ranges.** The stock and monthly ranges come from the middle 80% of past misses. Those misses include the rebound after the slow 2025, so the ranges lean high.
+The stock and monthly ranges come from the middle 80% of past misses. Those misses include the rebound after the slow 2025, so the ranges lean high.
 
-**Next visits.** Predicting one customer's next visit from their own habits typically missed by {{< var next_visit.own >}} days. Using everyone's median gap missed by {{< var next_visit.all >}}, over {{< var next_visit.predictions >}} predictions. Personal history didn't help enough to use, so this report predicts nobody's return date.
+I also tried predicting when each customer would be back. Working from their own past gaps typically missed by {{< var next_visit.own >}} days, and using everyone's median gap missed by {{< var next_visit.all >}}, over {{< var next_visit.predictions >}} predictions. A customer's own history didn't help, so the report doesn't predict anyone's return.
 
 ## Uncertainty
 
@@ -100,13 +98,12 @@ Every forecast was tested on the past, using only what was known at the time, an
 
 ## Checks
 
-- **One customer can't drive a finding.** Every question was answered again without the busiest customer, and each main finding held.
-- **Small groups stay private.** Nothing here describes fewer than 5 customers. Smaller groups are combined into "Other".
-- **Calculations are tested.** Each one is checked against a small example worked out by hand.
-- **No number is typed in.** Apart from the four invented example rows, every figure and chart on this site comes from the results files.
+I answered every question a second time without the busiest customer, and the main findings held. Any group of fewer than 5 customers is combined into "Other". Each calculation is tested against a small example worked out by hand.
+
+Apart from the four invented rows, the figures and charts come straight from the results files. When a new spreadsheet makes one of the report's main sentences untrue, the site won't update until it's rewritten.
 
 ## How AI was used
 
-Brandon chose the questions, definitions and rules, supplied the business context, and reviewed the results. Claude Code wrote the code, tests and first draft of this report from his written plan.
+I chose the questions, definitions and rules, supplied the business context, and reviewed the results. Claude Code wrote the code, the tests and the drafts of this report from my plan.
 
 The code, results and design decisions are [on GitHub](https://github.com/Brandonlee-2002/Stringing-Lab).
