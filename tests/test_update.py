@@ -91,3 +91,11 @@ def test_no_answer_means_no(monkeypatch):
     assert update.confirmed() is False
     monkeypatch.setattr("builtins.input", lambda _: "y")
     assert update.confirmed() is True
+
+
+def test_the_pull_request_link_is_found_among_other_lines():
+    link = "https://github.com/someone/repo/pull/12"
+    output = f"{link}\nhint: to wait for this, use:\n    gh event listen --resource {link}"
+    assert update.first_link(output) == link
+    with pytest.raises(update.Stop, match="link"):
+        update.first_link("hint: nothing here")

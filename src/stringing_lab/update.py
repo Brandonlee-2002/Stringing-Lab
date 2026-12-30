@@ -191,6 +191,14 @@ def live_page_has(text: str) -> bool:
         return False
 
 
+def first_link(output: str) -> str:
+    """The line that is a link. GitHub's tool can print hints around it."""
+    for line in output.splitlines():
+        if line.startswith("https://"):
+            return line.strip()
+    raise Stop("GitHub didn't return a link to the pull request. Look for it on GitHub.")
+
+
 def publish() -> None:
     now = datetime.now()
     last = long_date(read_results()["business_change"]["last_date"])
@@ -203,7 +211,7 @@ def publish() -> None:
     run("git", "push", "-u", "origin", branch)
     body = "Grouped results from a new spreadsheet, written by `make update`."
     pull_request = ("--base", "main", "--head", branch, "--title", title, "--body", body)
-    link = run("gh", "pr", "create", *pull_request).splitlines()[-1]
+    link = first_link(run("gh", "pr", "create", *pull_request))
     print(f"Opened {link}. Waiting for GitHub's checks...")
     try:
         wait_for_run(commit)
