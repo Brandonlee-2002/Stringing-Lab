@@ -1,0 +1,117 @@
+"""Checks that the sentences typed in the report are still true of the results.
+
+Numbers update themselves, but words around them don't: "AB is highest" stays on the page
+even if AB isn't. Each entry pairs a typed claim with the test it must pass. When you change
+a claim in report/, change it here too.
+"""
+
+from collections.abc import Callable
+
+Results = dict[str, dict]
+
+
+def share(results: Results, year: int, string: str) -> float:
+    """A string's share of a year's jobs, or 0 when it is counted in Other."""
+    [row] = [row for row in results["stock"]["years"] if row["year"] == year]
+    return next((each["share"] for each in row["strings"] if each["string"] == string), 0)
+
+
+def half(results: Results, name: str) -> int:
+    rows = results["business_change"]["half_years"]
+    return next(row["jobs"] for row in rows if row["half_year"] == name)
+
+
+def busiest_share(results: Results, year: int) -> float:
+    rows = results["business_change"]["years"]
+    return next(row["busiest_30_percent_share"] for row in rows if row["year"] == year)
+
+
+def fall(results: Results, year: int) -> float:
+    """How far the busiest 10 customers of a year fell the year after, as a share."""
+    rows = results["business_change"]["year_to_year"]
+    top_10 = next(row["top_10"] for row in rows if row["year"] == year)
+    return 1 - top_10["jobs_next_year"] / top_10["jobs"]
+
+
+def extra_miss(results: Results, method: str) -> dict:
+    rows = results["demand"]["methods"]
+    return next(row["extra_miss_compared_with_best"] for row in rows if row["method"] == method)
+
+
+def stock_miss(results: Results, method: str) -> float:
+    return results["stock"]["past_forecasts"]["average_miss"][method]
+
+
+def range_held(results: Results) -> float:
+    check = results["stock"]["past_forecasts"]["range_check"]
+    return check["covered"] / check["checked"]
+
+
+def first_visit_rate(results: Results, group: str) -> float:
+    return results["returning"]["by_first_visit"][group]["rate"]
+
+
+YEARS = "The yearly comparisons cover 2024, 2025 and 2026"
+
+CLAIMS: dict[str, Callable[[Results], bool]] = {
+    "Jobs stayed low through 2025, then rose in both halves of 2026": lambda r: (
+        max(half(r, "2025 H1"), half(r, "2025 H2")) < half(r, "2024 H2")
+        and half(r, "2025 H2") < half(r, "2026 H1") < half(r, "2026 H2")
+    ),
+    "The busiest 30% bring a smaller share than in 2024, but about the same as in 2025": lambda r: (
+        abs(busiest_share(r, 2026) - busiest_share(r, 2025)) < 0.03
+        and busiest_share(r, 2026) < busiest_share(r, 2024) - 0.03
+    ),
+    "The busiest customers of 2025 fell by less than those of 2024": lambda r: (
+        fall(r, 2025) < fall(r, 2024)
+    ),
+    "AB is the string to stock first": lambda r: (
+        r["stock"]["stock"]["strings"][0]["string"] == "AB"
+    ),
+    "Some strings are bought to order, and shown as Other": lambda r: (
+        r["stock"]["stock"]["strings"][-1]["string"] == "Other"
+    ),
+    "AB had fewer than 5 customers in each year before 2026": lambda r: (
+        share(r, 2024, "AB") == share(r, 2025, "AB") == 0
+    ),
+    "BG66U's share has more than halved since 2024": lambda r: (
+        0 < share(r, 2026, "BG66U") < share(r, 2024, "BG66U") / 2
+    ),
+    "Recent use is a good guide to the next string": lambda r: (
+        r["stock"]["reuse"]["all_repeat_visits"]["low"] > 0.5
+    ),
+    "Half of the last 26 weeks is the best stock forecast": lambda r: (
+        stock_miss(r, "half_of_last_26_weeks")
+        < min(
+            stock_miss(r, "same_as_last_13_weeks"),
+            stock_miss(r, "average_of_all_earlier_weeks"),
+        )
+    ),
+    "The stock ranges held less often than the 80% they aim for": lambda r: range_held(r) < 0.8,
+    "About half of new customers are back within 60 days": lambda r: (
+        0.45 <= r["returning"]["returned_within_days"]["60"]["rate"] <= 0.55
+    ),
+    "Few customers return after 60 days": lambda r: (
+        r["returning"]["not_back_by_day_60_but_back_by_180"]["rate"] < 0.25
+    ),
+    "The return rate is similar for customers from 2024 and later": lambda r: (
+        abs(first_visit_rate(r, "2024") - first_visit_rate(r, "2025_and_later")) < 0.1
+    ),
+    "A customer's own habits don't predict their next visit better": lambda r: (
+        r["returning"]["predicting_the_next_visit"]["typical_miss_own_median"]
+        >= r["returning"]["predicting_the_next_visit"]["typical_miss_overall_median"]
+    ),
+    "The recent average isn't clearly better than the average of all earlier months": lambda r: (
+        extra_miss(r, "average_of_all_earlier_months")["low"] <= 0
+    ),
+    "Last year's pattern is clearly the worst monthly forecast": lambda r: (
+        extra_miss(r, "same_month_last_year")["low"] > 0
+    ),
+}
+
+
+def broken_claims(results: Results) -> list[str]:
+    """The claims that are no longer true. Every other claim relies on the first."""
+    if [row["year"] for row in results["business_change"]["years"]] != [2024, 2025, 2026]:
+        return [YEARS]
+    return [claim for claim, is_true in CLAIMS.items() if not is_true(results)]

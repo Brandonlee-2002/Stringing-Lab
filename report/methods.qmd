@@ -40,7 +40,7 @@ The real data, grouped by year. **New** counts first-time customers, and **jobs 
 | 2026 | {{< var year.y2026.jobs >}} | {{< var year.y2026.customers >}} | {{< var year.y2026.new >}} | {{< var year.y2026.per_customer >}} |
 :::
 
-The data runs from {{< var data.first >}} to {{< var data.last >}}, so 2024 and 2026 are not quite full years.
+The data starts on {{< var data.first >}} and ends on {{< var data.last >}}. A year is compared with others once the data reaches its December, so an edge year can be a few days short.
 
 ### How much of the spreadsheet was usable
 
@@ -53,7 +53,7 @@ The data runs from {{< var data.first >}} to {{< var data.last >}}, so 2024 and 
 | Jobs rejected | {{< var quality.rejected >}} |
 :::
 
-Most rows are an empty template waiting for future jobs. Counting them would make the business look more than four times its size. Every job kept has a racket, a string and a tension, because the import rejects a job without them.
+Most rows are an empty template waiting for future jobs. Counting them would make the business look about {{< var quality.times >}} times its size. Every job kept has a racket, a string and a tension, because the import rejects a job without them.
 
 ## Cleaning
 

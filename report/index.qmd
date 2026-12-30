@@ -11,7 +11,7 @@ By Brandon Lee. Data through {{< var data.last >}}.
 :::
 
 ::: {.answer}
-**Stock AB first: about {{< var stock.AB.expected >}} sets for the next three months, then Ex65 with about {{< var stock.Ex65.expected >}}.** The business still depends on its regulars: the busiest 30% of customers bring {{< var year.y2026.busiest >}} of jobs, down from {{< var year.y2024.busiest >}} in 2024 but no lower than in 2025. New customers who come back mostly do it within two months, so that is the time to follow up.
+**Stock AB first: about {{< var stock.AB.expected >}} sets for the next three months, then {{< var stock.second.name >}} with about {{< var stock.second.expected >}}.** The business still depends on its regulars: the busiest 30% of customers bring {{< var year.y2026.busiest >}} of jobs, down from {{< var year.y2024.busiest >}} in 2024 but about the same as in 2025. New customers who come back mostly do it within two months, so that is the time to follow up.
 :::
 
 :::: {.figures}
@@ -98,7 +98,7 @@ Recent use is a good guide to what customers will want next. On {{< var reuse.co
 The estimates in the first chart are half of what was used in the last 26 weeks. In tests on past periods, that missed by {{< var stock_check.miss >}} sets per string on average, against {{< var stock_check.miss_last_13 >}} for repeating the last 13 weeks. Treat the ranges as rough: they aim to be right 80% of the time but held in {{< var stock_check.covered >}} of {{< var stock_check.checked >}} past checks ({{< var stock_check.rate >}}).
 
 ::: {.do}
-**What to do:** keep AB, Ex65, BG66U, BG65 and BG80 in stock, in that order. Subtract what is already on the shelf from the estimates. Buy other strings when a customer asks, because each has fewer than 5 recent customers. Together they need about {{< var stock.Other.expected >}} sets.
+**What to do:** keep {{< var stock.names >}} in stock, in that order. Subtract what is already on the shelf from the estimates. Buy other strings when a customer asks, because each has fewer than 5 recent customers. Together they need about {{< var stock.Other.expected >}} sets.
 :::
 
 ## Most customers who return do it within two months {#returning}
@@ -128,7 +128,7 @@ The most accurate of four simple forecasts was the average of the last three mon
 :::: {.chart}
 ### The same month last year is the worst guide
 
-Average miss, in jobs per month, across {{< var month.forecasts >}} monthly forecasts from January 2025 to November 2026. Shorter is better.
+Average miss, in jobs per month, across {{< var month.forecasts >}} monthly forecasts from {{< var month.first >}} to {{< var month.last >}}. Shorter is better.
 
 {{< include charts/_forecast_misses.qmd >}}
 ::::
@@ -142,7 +142,7 @@ The recent average isn't clearly better than the average of all earlier months (
 ## Recommendations {#recommendations}
 
 ::: {.steps}
-1. **Stock five strings.** AB, Ex65, BG66U, BG65 and BG80, using the estimates above. Buy the rest to order.
+1. **Stock {{< var stock.count >}} strings.** {{< var stock.names >}}, using the estimates above. Buy the rest to order.
 2. **Follow up at two months.** Message new customers who haven't returned by then, and track the result.
 3. **Look after regulars.** Get in touch when one goes quiet, and note the reason they give.
 4. **Record more.** Add drop-off date, pickup date, price, machine downtime and jobs turned away. Those would answer the questions this data can't.

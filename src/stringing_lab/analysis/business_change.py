@@ -4,6 +4,7 @@ import sqlite3
 
 import pandas as pd
 
+from stringing_lab.analysis.stats import has_reached
 from stringing_lab.db import analysis_queries as queries
 
 BUSIEST_PORTION = 0.3
@@ -12,6 +13,8 @@ BUSIEST_PORTION = 0.3
 def analyze(conn: sqlite3.Connection) -> dict:
     first, last = queries.date_range(conn)
     customers_by_year = queries.customer_jobs_by_year(conn)
+    reached = [has_reached(last, year, 12) for year in customers_by_year["year"]]
+    customers_by_year = customers_by_year[reached]
     years = []
     for year, customers in customers_by_year.groupby("year"):
         jobs = int(customers["jobs"].sum())  # customers are sorted busiest first
@@ -39,9 +42,10 @@ def analyze(conn: sqlite3.Connection) -> dict:
         "years": years,
         "year_to_year": year_to_year(customers_by_year),
         "absent_in_2025": absent_in_2025(conn),
-        "half_years": queries.jobs_by_half_year(conn).to_dict("records"),
-        "quarters": queries.jobs_by_quarter(conn).to_dict("records"),
+        "half_years": finished(queries.jobs_by_half_year(conn), last, months=6),
+        "quarters": finished(queries.jobs_by_quarter(conn), last, months=3),
         "notes": [
+            "A year, half or quarter is listed once the data reaches its final month.",
             "Every 2024 customer counts as new, because the data starts in 2024.",
             "The top 10 are a smaller part of a bigger customer base each year, so their share"
             " falls even if habits don't change. The busiest 30% is a like-for-like comparison.",
@@ -73,6 +77,16 @@ def finding_holds(result: dict) -> bool:
         and top_10["jobs"] - top_10["jobs_next_year"] > fall > 0
         and changes.idxmin() == "2024 H2"
     )
+
+
+def finished(periods: pd.DataFrame, last: pd.Timestamp, months: int) -> list[dict]:
+    """Drop a period the data hasn't reached the end of. "2026 H2" ends in month 12."""
+    rows = []
+    for row in periods.to_dict("records"):
+        name = next(iter(row.values()))  # such as "2026 H2" or "2026 Q4"
+        if has_reached(last, int(name[:4]), int(name[-1]) * months):
+            rows.append(row)
+    return rows
 
 
 def absent_in_2025(conn: sqlite3.Connection) -> dict:

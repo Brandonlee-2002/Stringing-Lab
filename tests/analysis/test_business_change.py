@@ -2,7 +2,7 @@ from stringing_lab.analysis.business_change import analyze, finding_holds
 
 
 def jobs(customer, year, count):
-    return [(customer, f"{year}-03-{day:02}", "BG80") for day in range(1, count + 1)]
+    return [(customer, f"{year}-12-{day:02}", "BG80") for day in range(1, count + 1)]
 
 
 def test_yearly_figures_match_a_hand_count(add_jobs):
@@ -30,8 +30,8 @@ def test_yearly_figures_match_a_hand_count(add_jobs):
     }
     assert (second["jobs"], second["active_customers"], second["new_customers"]) == (2, 2, 1)
     assert result["quarters"] == [
-        {"quarter": "2024 Q1", "jobs": 10, "customers": 3},
-        {"quarter": "2025 Q1", "jobs": 2, "customers": 2},
+        {"quarter": "2024 Q4", "jobs": 10, "customers": 3},
+        {"quarter": "2025 Q4", "jobs": 2, "customers": 2},
     ]
 
 
@@ -106,3 +106,23 @@ def test_year_to_year_follows_the_same_customers(add_jobs):
 def test_finding_fails_when_customers_did_not_grow(add_jobs):
     conn = add_jobs(*jobs("A", 2024, 2), *jobs("B", 2024, 1), *jobs("A", 2025, 1))
     assert finding_holds(analyze(conn)) is False
+
+
+def test_unfinished_periods_are_left_out_until_their_final_month(add_jobs):
+    # The data ends in May 2025: Q1 is finished, but Q2, the first half and the year aren't.
+    conn = add_jobs(
+        *jobs("A", 2024, 2),
+        ("A", "2025-02-01", "BG80"),
+        ("B", "2025-05-31", "BG80"),
+    )
+    result = analyze(conn)
+    assert [row["year"] for row in result["years"]] == [2024]
+    assert result["year_to_year"] == []
+    assert [row["half_year"] for row in result["half_years"]] == ["2024 H2"]
+    assert [row["quarter"] for row in result["quarters"]] == ["2024 Q4", "2025 Q1"]
+    assert result["totals"]["jobs"] == 4
+
+
+def test_a_half_year_counts_from_its_final_month(add_jobs):
+    result = analyze(add_jobs(*jobs("A", 2024, 1), ("A", "2025-06-01", "BG80")))
+    assert [row["half_year"] for row in result["half_years"]] == ["2024 H2", "2025 H1"]

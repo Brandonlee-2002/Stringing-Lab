@@ -10,6 +10,15 @@ SMALLEST_GROUP = 5  # customers
 OTHER = "Other"
 
 
+def has_reached(last: pd.Timestamp, year: int, month: int) -> bool:
+    """Does the data run at least into this month?
+
+    A year, half or quarter joins the comparisons once the data reaches its final month.
+    Before that it would look like a collapse, and could describe only a few customers.
+    """
+    return (last.year, last.month) >= (year, month)
+
+
 def rate(count: int, total: int) -> dict:
     """A rate with its count and 95% Wilson interval, which stays sensible in small samples."""
     z = 1.96

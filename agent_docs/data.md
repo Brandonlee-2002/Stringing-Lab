@@ -1,6 +1,6 @@
 # Source data: data/stringing-data.csv
 
-A spreadsheet export, checked December 23, 2026 after Brandon's corrections. If the file is replaced, recount before trusting these numbers.
+A spreadsheet export, checked December 23, 2026 after Brandon's corrections. If the file is replaced, recount before trusting these numbers. `make update` replaces the published results but not this table.
 
 ## Expected totals
 
