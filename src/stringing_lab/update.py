@@ -16,7 +16,6 @@ from contextlib import closing
 from datetime import date, datetime
 from pathlib import Path
 
-from stringing_lab.analysis.stats import SMALLEST_GROUP
 from stringing_lab.db import connect, queries
 from stringing_lab.importer.load import build_database
 from stringing_lab.importer.report import format_issues
@@ -68,8 +67,8 @@ def check_repo() -> None:
 
 
 def data_problems(conn: sqlite3.Connection, published: dict, today: date) -> list[str]:
-    """Signs that the export is wrong, or too small a change to publish safely."""
-    now = queries.latest_jobs(conn, after=published["last_date"])
+    """Signs that the export is wrong."""
+    now = queries.latest_jobs(conn)
     before = published["totals"]["jobs"]
     problems = []
     if now["last"] > today.isoformat():
@@ -81,12 +80,6 @@ def data_problems(conn: sqlite3.Connection, published: dict, today: date) -> lis
         )
     if now["last"] < published["last_date"]:
         problems.append("The newest job is older than the newest one on the site.")
-    elif now["new_customers"] < SMALLEST_GROUP:
-        problems.append(
-            f"Fewer than {SMALLEST_GROUP} customers have jobs dated after"
-            f" {long_date(published['last_date'])}. Publishing now could show what one person"
-            " had strung. Try again after more jobs."
-        )
     return problems
 
 

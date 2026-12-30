@@ -49,8 +49,6 @@ Save the new spreadsheet export over `data/stringing-data.csv`, then run `make u
 3. shows what would change and asks before publishing
 4. opens a pull request, merges it once the checks pass, and confirms the live site shows the new data
 
-It also waits until at least 5 customers have new jobs. Otherwise, comparing the site before and after would show what one person had strung.
-
 ## Where things are
 
 - `src/stringing_lab/importer/`: reads the CSV and applies the correction rules

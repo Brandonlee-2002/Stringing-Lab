@@ -99,7 +99,7 @@ Each entry gives the choice, the alternative, why, and what would change our min
 - **Alternatives:** publish whenever the file changes, or have GitHub build from the spreadsheet.
 - **Why:** the spreadsheet holds real names, so the work has to happen on Brandon's computer. Publishing can't be fully undone, so the command shows what will change and waits for a `y`.
 - **Detail:** numbers update themselves, but sentences don't. `wording.py` lists the claims typed in the report, and the build stops when one is no longer true.
-- **Detail:** the command waits until 5 customers have new jobs. The difference between two published versions is a figure too, and it could describe one person.
+- **Detail:** any number of new jobs can be published. The first version waited for 5 customers with new jobs, because comparing two versions of the site can hint at what one person had strung. Brandon chose to accept that, since no name is ever published and each version still shows only groups of 5 or more.
 - **Cost:** a changed finding needs someone to rewrite a sentence before the site can update.
 - **Would change our mind:** updating so often that the question becomes a habit, not a check.
 
