@@ -2,13 +2,13 @@
 
 What should a badminton stringing business stock next, and how much does it still depend on a few regulars?
 
-**Stock AB first: about 20 sets for the next three months, then Ex65 with about 12.** The business still depends on its regulars: in 2026, 17 of 57 customers brought 69% of jobs.
+**Stock AB first: about 20 sets for the next three months, then Ex65 with about 12.** The business still depends on its regulars: in 2026, 17 of 57 customers brought 68% of jobs.
 
 ![Sets of each string to expect using in the next three months, with likely ranges. AB is highest.](docs/stock-chart.svg)
 
 **[Read the report](https://brandonlee-2002.github.io/Stringing-Lab/)**
 
-The data is 647 jobs from 98 customers, January 2024 to December 2026. This project turns a messy spreadsheet of real stringing jobs into a clean database, answers four questions about the business, and publishes the findings as a short report:
+The data is 649 jobs from 98 customers, January 2024 to December 2026. This project turns a messy spreadsheet of real stringing jobs into a clean database, answers four questions about the business, and publishes the findings as a short report:
 
 1. How has the business changed?
 2. What should it stock?
