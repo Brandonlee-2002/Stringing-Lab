@@ -112,3 +112,9 @@ There are no prices in the spreadsheet, so I can't say which strings or customer
 It also only shows what happened. Why jobs fell in late 2024 isn't something the spreadsheet can answer.
 
 [How this was done](methods.qmd) has the cleaning rules, definitions and tests.
+
+## About me {#about}
+
+I'm Brandon Lee, a data science student at San José State University. I also run the stringing business in this report, so I kept the records myself and I'm the one who has to decide what to buy next.
+
+You can find me on [LinkedIn](https://www.linkedin.com/in/brandon-lee-sjsu/) and [GitHub](https://github.com/Brandonlee-2002).

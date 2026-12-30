@@ -26,6 +26,8 @@ website:
         href: index.qmd
       - text: Methods
         href: methods.qmd
+      - text: About me
+        href: index.qmd#about
     right:
       - text: Code
         href: https://github.com/Brandonlee-2002/Stringing-Lab
