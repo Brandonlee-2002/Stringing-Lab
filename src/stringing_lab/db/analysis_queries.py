@@ -1,4 +1,4 @@
-"""The SQL behind the analysis. Every query uses dated jobs only.
+"""The SQL behind the analysis. Every query uses dated jobs only, unless it says otherwise.
 
 Customer IDs in these tables are for calculating. They must never reach results/.
 """
@@ -131,6 +131,20 @@ def string_use(
         """,
         conn,
         params=(after.date().isoformat(), through.date().isoformat()),
+    )
+
+
+def setups(conn: sqlite3.Connection) -> pd.DataFrame:
+    """The racket, string and tension of every job, oldest first. Jobs with no date go last."""
+    return pd.read_sql_query(
+        """
+        SELECT jobs.customer_id, rackets.name AS racket, strings.name AS string, jobs.tension
+        FROM jobs
+        JOIN rackets ON rackets.id = jobs.racket_id
+        JOIN strings ON strings.id = jobs.string_id
+        ORDER BY jobs.strung_on IS NULL, jobs.strung_on, jobs.job_number
+        """,
+        conn,
     )
 
 

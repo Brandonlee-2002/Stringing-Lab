@@ -1,14 +1,14 @@
 # Stringing-Lab
 
-What string should I buy next for my badminton stringing business, and how much does it still depend on a few regulars?
+How different is every badminton player's setup, and what does that mean for the string I keep in stock?
 
-**Stock AB first: about 20 sets for the next three months, then Ex65 with about 12.** The business still leans on its regulars: in 2026, 17 of 57 customers brought 68% of jobs.
+**95 of my 98 customers have used a mix of racket, string and tension that nobody else has.** For stock, AB comes first, with about 20 sets for the next three months, then Ex65 with about 12.
 
-![Sets of each string to expect using in the next three months, with likely ranges. AB is highest.](docs/stock-chart.svg)
+![Share of customers with a combination of racket, string and tension that no other customer has used. It rises with each detail.](docs/setups-chart.svg)
 
 **[Read the report](https://brandonlee-2002.github.io/Stringing-Lab/)**
 
-The data is 649 jobs from 98 customers, January 2024 to December 2026. It comes from the spreadsheet I keep for the business. The code loads it into SQLite, looks at how the business changed, what to stock, who comes back and how many jobs to expect, then builds the report.
+The data is 649 jobs from 98 customers, January 2024 to December 2026. It comes from the spreadsheet I keep for the business. The code loads it into SQLite, looks at how different the players are, what to stock, who comes back and how many jobs to expect, then builds the report.
 
 The spreadsheet has customer names in it, so it isn't in this repo. The grouped results are, in `results/`, and they're enough to rebuild the site.
 

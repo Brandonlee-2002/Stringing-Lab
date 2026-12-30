@@ -1,55 +1,51 @@
 ---
-title: "What should a badminton stringing business stock next?"
+title: "Nearly every badminton player has their own setup"
 image: charts/social-card.png
-image-alt: "Bar chart of the sets of each string to stock for the next three months. AB is highest."
-description-meta: "Which strings to stock, how much the business depends on regulars, and when to follow up with new customers, from three years of real jobs."
+image-alt: "Bar chart of the share of customers with a combination no other customer has used. It rises with each detail: racket, then string, then tension."
+description-meta: "How different badminton players' rackets, strings and tensions are, from three years of real stringing jobs, and what that means for the string to keep in stock."
 ---
 
 ::: {.hero}
 By Brandon Lee. Data through {{< var data.last >}}.
 
 ::: {.answer}
-**Stock AB first: about {{< var stock.AB.expected >}} sets for the next three months, then {{< var stock.second.name >}} with about {{< var stock.second.expected >}}.** The business still leans on its regulars: the busiest 30% of customers bring {{< var year.y2026.busiest >}} of jobs, down from {{< var year.y2024.busiest >}} in 2024 but about the same as in 2025.
+**{{< var setup.racket_string_and_tension.count >}} of my {{< var setup.racket_string_and_tension.total >}} customers have used a mix of racket, string and tension that nobody else has.** For stock, AB comes first, with about {{< var stock.AB.expected >}} sets for the next three months, then {{< var stock.second.name >}} with about {{< var stock.second.expected >}}.
 :::
 :::
 
-I string badminton rackets for local players and keep every job in a Google Sheet. I used it to work out what string to buy next, and how much I still rely on a few regulars. It covers {{< var data.jobs >}} jobs for {{< var data.customers >}} customers since {{< var data.first >}}.
+I string badminton rackets for local players and keep every job in a Google Sheet. I used it to see how different each player's setup is, and to work out what string to buy next. It covers {{< var data.jobs >}} jobs for {{< var data.customers >}} customers since {{< var data.first >}}.
 
-A job is one racket, and it uses one set of string. AB, Ex65 and the other names below are string models, which differ in feeling, power, and durability.
+A job is one racket, and it uses one set of string. AB, Ex65 and the other names below are string models, which differ in feeling, power, and durability. Tension is how tightly the string is pulled, in pounds. A racket, a string and a tension together make a setup.
 
-:::: {.chart}
-### AB is the string to have on the shelf
+## Players share rackets, but rarely a whole setup {#players}
 
-Sets of string to expect using from {{< var stock.from >}} to {{< var stock.through >}}. The dot is the best estimate and the bar is the likely range.
-
-{{< include charts/_stock.qmd >}}
-::::
-
-## Jobs fell in late 2024, then recovered {#change}
-
-I strung {{< var half.y2024_H1 >}} rackets in the first half of 2024 and {{< var half.y2024_H2 >}} in the second. It stayed slow through 2025, then picked up to {{< var half.y2026_H1 >}} and {{< var half.y2026_H2 >}} in the two halves of 2026.
+Knowing someone's racket isn't usually enough to pick them out: {{< var setup.racket.count >}} of {{< var setup.racket.total >}} customers have brought me a racket model that nobody else has. Add the string and it's {{< var setup.racket_and_string.count >}}. Add the tension and it's {{< var setup.racket_string_and_tension.count >}}.
 
 :::: {.chart}
-### The big drop came before 2025
+### Each detail sets more players apart
 
-Jobs per half-year, {{< var data.dated >}} dated jobs. The data starts on {{< var data.first >}} and ends on {{< var data.last >}}.
+Share of {{< var setup.racket.total >}} customers with a combination that no other customer has used, across {{< var data.jobs >}} jobs.
 
-{{< include charts/_jobs_over_time.qmd >}}
+{{< include charts/_own_setups.qmd >}}
 ::::
 
-New customers kept coming the whole time: {{< var year.y2025.new >}} in 2025 and {{< var year.y2026.new >}} in 2026. The number of people using me in a year grew from {{< var year.y2024.customers >}} to {{< var year.y2025.customers >}} to {{< var year.y2026.customers >}}.
+I've strung {{< var setup.different.setups >}} different setups, from {{< var setup.different.rackets >}} rackets, {{< var setup.different.strings >}} strings and {{< var setup.different.tensions >}} tensions. Of those, {{< var setup.different.setups_with_one_user >}} have been used by just one customer each.
 
-The drop came from people I already had. My 10 busiest customers of 2024 went from {{< var busiest.after_2024.before >}} jobs to {{< var busiest.after_2024.after >}} the next year, down {{< var busiest.after_2024.fall >}}. Some of that is expected, since anyone at the top of a list has usually just had a big year, but the 10 busiest of 2025 fell only {{< var busiest.after_2025.fall >}}. And {{< var absent.total >}} of the {{< var year.y2024.customers >}} customers from 2024 had no jobs at all in 2025. Of those, {{< var absent.one_visit >}} had come just once in 2024.
+This isn't just because regulars have had more chances to try something unusual. If I count only each customer's latest setup, {{< var setup.latest >}} of {{< var setup.racket.total >}} still have one that nobody else is on.
+
+## Tension alone tells you little {#mix}
+
+The usual tensions are 26, 27 and 28 pounds, and many customers have used each one. It's the combination with a racket and a string that sets someone apart.
 
 :::: {.chart}
-### Reliance on regulars eased in 2025, then stopped easing
+### 26, 27 and 28 pounds are the usual tensions
 
-Share of each year's jobs from the busiest customers. {{< var year.y2024.customers >}} customers in 2024, {{< var year.y2025.customers >}} in 2025 and {{< var year.y2026.customers >}} in 2026.
+Customers who have used each tension. One customer can count at more than one. Tensions with fewer than 5 customers are left out.
 
-{{< include charts/_dependence.qmd >}}
+{{< include charts/_tensions.qmd >}}
 ::::
 
-The top 10's share keeps falling, partly because 10 people are a smaller slice of a bigger group. The busiest 30% is a fairer comparison, and that share has barely moved since 2025.
+Players also tend to stay close to what they had. On {{< var reuse.count >}} of {{< var reuse.total >}} repeat visits ({{< var reuse.rate >}}, likely range {{< var reuse.low >}} to {{< var reuse.high >}}), the customer used a string from the visit before. Of the {{< var habits.customers >}} customers with at least 5 jobs, {{< var habits.one_pound >}} have stayed within one pound the whole time, and {{< var habits.one_string >}} have never changed string.
 
 ## AB has replaced BG66U as the most used string {#stock}
 
@@ -63,9 +59,17 @@ Share of jobs by string, {{< var year.y2024.jobs >}} jobs in 2024 and {{< var ye
 {{< include charts/_string_shares.qmd >}}
 ::::
 
-People mostly stick with what they had. On {{< var reuse.count >}} of {{< var reuse.total >}} repeat visits ({{< var reuse.rate >}}, likely range {{< var reuse.low >}} to {{< var reuse.high >}}), the customer used a string from the visit before. So my stock estimate is simple: half of what I used in the last 26 weeks.
+Setups may be personal, but the strings in them repeat, so recent use says a lot about what I'll need next. My estimate is simple: half of what I used in the last 26 weeks.
 
-Tested on past periods, that was off by {{< var stock_check.miss >}} sets per string on average, against {{< var stock_check.miss_last_13 >}} for repeating the last 13 weeks. The ranges in the first chart are rough. They should hold 80% of the time, but held in {{< var stock_check.covered >}} of {{< var stock_check.checked >}} past checks ({{< var stock_check.rate >}}).
+:::: {.chart}
+### AB is the string to have on the shelf
+
+Sets of string to expect using from {{< var stock.from >}} to {{< var stock.through >}}. The dot is the best estimate and the bar is the likely range.
+
+{{< include charts/_stock.qmd >}}
+::::
+
+Tested on past periods, that was off by {{< var stock_check.miss >}} sets per string on average, against {{< var stock_check.miss_last_13 >}} for repeating the last 13 weeks. The ranges in the chart are rough. They should hold 80% of the time, but held in {{< var stock_check.covered >}} of {{< var stock_check.checked >}} past checks ({{< var stock_check.rate >}}).
 
 ## Most customers who return do it within two months {#returning}
 
@@ -99,9 +103,9 @@ With {{< var month.forecasts >}} months to test on, its lead over the average of
 
 ## Recommendations {#recommendations}
 
-1. Keep {{< var stock.names >}} in stock, in that order, using the estimates in the first chart minus what is already on the shelf. Buy anything else when someone asks for it. Together, the other strings need about {{< var stock.Other.expected >}} sets.
-2. Message new customers who haven't come back after two months, and write down who returns. The data says when to try, not whether a message works.
-3. When a regular goes quiet, ask them why. The spreadsheet shows that regulars came less in 2025, but not the reason.
+1. Keep each player's last racket, string and tension on hand, and start the next job from it. With {{< var setup.different.setups >}} setups so far, there's no default that fits most people.
+2. Keep {{< var stock.names >}} in stock, in that order, using the estimates above minus what is already on the shelf. Buy anything else when someone asks for it. Together, the other strings need about {{< var stock.Other.expected >}} sets.
+3. Message new customers who haven't come back after two months, and write down who returns. The data says when to try, not whether a message works.
 4. Start recording drop-off and pickup dates, prices, machine downtime and jobs turned away.
 5. Redo the monthly plan from the latest three months.
 
@@ -109,7 +113,9 @@ With {{< var month.forecasts >}} months to test on, its lead over the average of
 
 There are no prices in the spreadsheet, so I can't say which strings or customers earn the most. There are no drop-off or pickup dates either, so I can't measure turnaround. And this is one stringer with {{< var data.customers >}} customers: the ranges are wide, and another shop could look different.
 
-It also only shows what happened. Why jobs fell in late 2024 isn't something the spreadsheet can answer.
+Some of the variety is down to chance. With this many rackets and strings to choose from, dealing the same strings and tensions out at random would still leave about {{< var setup.random >}} customers with a setup of their own. And with more customers, more of them would match.
+
+The spreadsheet also shows what people chose, not why.
 
 [How this was done](methods.qmd) has the cleaning rules, definitions and tests.
 

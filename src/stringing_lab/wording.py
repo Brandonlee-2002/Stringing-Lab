@@ -16,21 +16,13 @@ def share(results: Results, year: int, string: str) -> float:
     return next((each["share"] for each in row["strings"] if each["string"] == string), 0)
 
 
-def half(results: Results, name: str) -> int:
-    rows = results["business_change"]["half_years"]
-    return next(row["jobs"] for row in rows if row["half_year"] == name)
+def own(results: Results, details: str) -> float:
+    """The share of customers with their own combination of these details."""
+    return results["players"]["customers_with_their_own"][details]["rate"]
 
 
-def busiest_share(results: Results, year: int) -> float:
-    rows = results["business_change"]["years"]
-    return next(row["busiest_30_percent_share"] for row in rows if row["year"] == year)
-
-
-def fall(results: Results, year: int) -> float:
-    """How far the busiest 10 customers of a year fell the year after, as a share."""
-    rows = results["business_change"]["year_to_year"]
-    top_10 = next(row["top_10"] for row in rows if row["year"] == year)
-    return 1 - top_10["jobs_next_year"] / top_10["jobs"]
+def most_used_tensions(results: Results) -> list[dict]:
+    return sorted(results["players"]["tensions"], key=lambda row: row["customers"], reverse=True)
 
 
 def extra_miss(results: Results, method: str) -> dict:
@@ -54,16 +46,18 @@ def first_visit_rate(results: Results, group: str) -> float:
 YEARS = "The yearly comparisons cover 2024, 2025 and 2026"
 
 CLAIMS: dict[str, Callable[[Results], bool]] = {
-    "Jobs stayed low through 2025, then rose in both halves of 2026": lambda r: (
-        max(half(r, "2025 H1"), half(r, "2025 H2")) < half(r, "2024 H2")
-        and half(r, "2025 H2") < half(r, "2026 H1") < half(r, "2026 H2")
+    "Each detail added to a setup sets more customers apart": lambda r: (
+        own(r, "racket") < own(r, "racket_and_string") < own(r, "racket_string_and_tension")
     ),
-    "The busiest 30% bring a smaller share than in 2024, but about the same as in 2025": lambda r: (
-        abs(busiest_share(r, 2026) - busiest_share(r, 2025)) < 0.03
-        and busiest_share(r, 2026) < busiest_share(r, 2024) - 0.03
+    "Counting only the latest setup gives nearly the same answer": lambda r: (
+        r["players"]["latest_setup_only"]["rate"] >= 0.9
     ),
-    "The busiest customers of 2025 fell by less than those of 2024": lambda r: (
-        fall(r, 2025) < fall(r, 2024)
+    "Setups are at least as varied as strings and tensions dealt at random": lambda r: (
+        r["players"]["own_setup_if_dealt_at_random"]
+        <= r["players"]["customers_with_their_own"]["racket_string_and_tension"]["count"]
+    ),
+    "26, 27 and 28 pounds are the three most common tensions": lambda r: (
+        {row["pounds"] for row in most_used_tensions(r)[:3]} == {26, 27, 28}
     ),
     "AB is the string to stock first": lambda r: (
         r["stock"]["stock"]["strings"][0]["string"] == "AB"

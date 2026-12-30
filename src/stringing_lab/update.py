@@ -28,7 +28,7 @@ CSV = Path("data/stringing-data.csv")
 DATABASE = Path("data/stringing.db")
 LOCK = Path(tempfile.gettempdir()) / "stringing-lab-update.lock"  # shared by every copy
 RESULTS = Path("results")
-PUBLISHED = ["results", "README.md", "docs/stock-chart.svg"]  # all that an update may change
+PUBLISHED = ["results", "README.md", "docs/setups-chart.svg"]  # all that an update may change
 SITE = "https://brandonlee-2002.github.io/Stringing-Lab/"
 NO_CHANGE = "The site already matches this spreadsheet. Nothing to publish."
 
@@ -109,10 +109,15 @@ def summary(before: dict[str, dict], after: dict[str, dict]) -> str:
         rows = results["stock"]["stock"]["strings"]
         return ", ".join(f"{row['string']} {row['expected_sets']}" for row in rows)
 
+    def own(values: dict) -> str:
+        setup = values["setup"]["racket_string_and_tension"]
+        return f"{setup['count']} of {setup['total']}"
+
     lines = [
         ("Data through", old["data"]["last"], new["data"]["last"]),
         ("Jobs", old["data"]["jobs"], new["data"]["jobs"]),
         ("Customers", old["data"]["customers"], new["data"]["customers"]),
+        ("With their own setup", own(old), own(new)),
         ("Sets to stock", sets(before), sets(after)),
         (
             "Back within 180 days",

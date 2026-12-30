@@ -14,7 +14,20 @@ Early figures below come from a one-off check on December 23, 2026 of the 642 da
 
 Data starts January 15, 2024 and ends December 22, 2026, so neither end year is complete.
 
+- **Setup:** one racket model, one string and one tension, as written in the spreadsheet. A customer has a setup of their own when no other customer has ever used that exact combination. Uses all jobs, dated or not.
+
+## Main question: how different is each player's setup?
+
+This leads the report. On December 30, 2026, with 649 jobs:
+
+- 34 of 98 customers had a racket nobody else had, 71 a racket and string, and 95 a full setup.
+- Counting only each customer's latest setup gives 96 of 98.
+- **Watch for:** some variety is chance. Shuffling strings and tensions between jobs still leaves about 83. Say so wherever the finding is explained.
+- **Privacy:** a setup can identify a player, so never publish one. Publish only how many customers have their own.
+
 ## 1. How has the business changed?
+
+Not in the report since December 2026, by Brandon's choice. Only the yearly table on the methods page uses it.
 
 | | 2024 | 2025 | 2026 |
 |---|---|---|---|

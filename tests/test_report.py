@@ -33,9 +33,9 @@ def test_every_number_a_page_asks_for_exists(page, results):
 
 def test_page_values_match_the_results(results):
     values = report.report_values(results)
-    results["business_change"]["year_to_year"][0]["top_10"] = {"jobs": 200, "jobs_next_year": 50}
+    results["players"]["latest_setup_only"]["count"] = 90
     changed = report.report_values(results)
-    assert changed["busiest"]["after_2024"]["fall"] == "75%"
+    assert changed["setup"]["latest"] == 90
     assert values["data"]["jobs"] == results["business_change"]["totals"]["jobs"]
 
 
@@ -70,7 +70,7 @@ def test_readme_numbers_follow_the_results(results):
     readme = (ROOT / "README.md").read_text()
     changed = report.update_readme(readme, report.report_values(results))
     assert "The data is 700 jobs from 105 customers, January 2024 to February 2027." in changed
-    assert "then BG65 with about 14.**" in changed
+    assert "then BG65 with about 14." in changed
     assert len(changed.splitlines()) == len(readme.splitlines())
 
 

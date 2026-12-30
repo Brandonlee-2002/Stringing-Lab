@@ -15,8 +15,8 @@ from pathlib import Path
 from stringing_lab import charts
 from stringing_lab.wording import broken_claims
 
-QUESTIONS = ("business_change", "stock", "returning", "demand")
-RESULT_FILES = (*QUESTIONS, "data_quality")
+SECTIONS = ("players", "stock", "returning", "demand")  # one finding each in the report
+RESULT_FILES = (*SECTIONS, "business_change", "data_quality")
 
 
 def percent(share: float) -> str:
@@ -49,37 +49,24 @@ def rate_values(rate: dict) -> dict:
 
 def report_values(results: dict[str, dict]) -> dict:
     """Every number the pages mention, already formatted."""
-    change, stock, returning, demand = (results[name] for name in QUESTIONS)
-    quality = results["data_quality"]
+    players, stock, returning, demand = (results[name] for name in SECTIONS)
+    change, quality = results["business_change"], results["data_quality"]
     years = {
         f"y{row['year']}": {
             "jobs": row["jobs"],
             "customers": row["active_customers"],
             "new": row["new_customers"],
             "per_customer": row["jobs_per_active_customer"],
-            "top_10": percent(row["top_10_share"]),
-            "busiest": percent(row["busiest_30_percent_share"]),
-            "busiest_count": row["busiest_30_percent_customers"],
         }
         for row in change["years"]
     }
-    pairs = {}
-    for row in change["year_to_year"]:
-        before, after = row["top_10"]["jobs"], row["top_10"]["jobs_next_year"]
-        pairs[f"after_{row['year']}"] = {
-            "before": before,
-            "after": after,
-            "fall": percent(1 - after / before),
-            "customers": row["customers"],
-            "returned": row["customers_active_next_year"],
-        }
     within = returning["returned_within_days"]
     misses = {row["method"]: row["average_miss"] for row in demand["methods"]}
     all_earlier = next(
         row for row in demand["methods"] if row["method"] == "average_of_all_earlier_months"
     )
     past = stock["past_forecasts"]
-    absent = change["absent_in_2025"]
+    own, habits = players["customers_with_their_own"], players["customers_with_5_or_more_jobs"]
     to_stock = [row for row in stock["stock"]["strings"] if row["string"] != "Other"]
     return {
         "data": {
@@ -99,14 +86,19 @@ def report_values(results: dict[str, dict]) -> dict:
             "times": f"{quality['rows'] / quality['jobs_found']:.1f}",
         },
         "year": years,
-        "half": {
-            f"y{row['half_year']}".replace(" ", "_"): row["jobs"] for row in change["half_years"]
+        "setup": {
+            **{
+                name: {"count": row["count"], "total": row["total"], "rate": percent(row["rate"])}
+                for name, row in own.items()
+            },
+            "latest": players["latest_setup_only"]["count"],
+            "random": players["own_setup_if_dealt_at_random"],
+            "different": players["different"],
         },
-        "busiest": pairs,
-        "absent": {
-            "total": absent["customers"],
-            "by_may": absent["customers_last_seen_by_end_of_may_2024"],
-            "one_visit": absent["customers_with_one_visit_in_2024"],
+        "habits": {
+            "customers": habits["customers"],
+            "one_pound": habits["customers_within_1_pound"],
+            "one_string": habits["customers_with_one_string"],
         },
         "stock": {
             "from": long_date(stock["stock"]["from"]),
@@ -187,7 +179,7 @@ def report_values(results: dict[str, dict]) -> dict:
 
 def alt_texts(results: dict[str, dict]) -> dict[str, str]:
     """Each chart in words, for readers who can't see it."""
-    change, stock, returning, demand = (results[name] for name in QUESTIONS)
+    players, stock, returning, demand = (results[name] for name in SECTIONS)
     shares = "; ".join(
         f"{year['year']}: "
         + ", ".join(f"{row['string']} {percent(row['share'])}" for row in year["strings"])
@@ -199,14 +191,13 @@ def alt_texts(results: dict[str, dict]) -> dict[str, str]:
             f"{row['string']} {row['expected_sets']} (range {row['low']} to {row['high']})"
             for row in stock["stock"]["strings"]
         ),
-        "jobs_over_time": "Jobs per half-year: "
-        + ", ".join(f"{row['half_year']} {row['jobs']}" for row in change["half_years"]),
-        "dependence": "Share of jobs: "
-        + "; ".join(
-            f"{row['year']}, busiest 30% of customers {percent(row['busiest_30_percent_share'])},"
-            f" top 10 {percent(row['top_10_share'])}"
-            for row in change["years"]
+        "own_setups": "Customers with a combination nobody else has used: "
+        + ", ".join(
+            f"{name.replace('_', ' ')} {percent(row['rate'])}"
+            for name, row in players["customers_with_their_own"].items()
         ),
+        "tensions": "Customers who have used each tension: "
+        + ", ".join(f"{row['pounds']:g} pounds {row['customers']}" for row in players["tensions"]),
         "string_shares": f"Share of jobs by string. {shares}",
         "returns": "New customers who had returned: "
         + ", ".join(
@@ -222,8 +213,8 @@ def alt_texts(results: dict[str, dict]) -> dict[str, str]:
 
 CHARTS = {
     "stock": (charts.stock, "stock"),
-    "jobs_over_time": (charts.jobs_over_time, "business_change"),
-    "dependence": (charts.dependence, "business_change"),
+    "own_setups": (charts.own_setups, "players"),
+    "tensions": (charts.tensions, "players"),
     "string_shares": (charts.string_shares, "stock"),
     "returns": (charts.returns, "returning"),
     "forecast_misses": (charts.forecast_misses, "demand"),
@@ -242,14 +233,13 @@ def picture(name: str, alt: str) -> str:
 
 def update_readme(text: str, values: dict) -> str:
     """Rewrite the two README lines that hold results. GitHub can't fill them in for us."""
-    data, stock, latest = values["data"], values["stock"], values["year"]["y2026"]
+    data, stock, own = values["data"], values["stock"], values["setup"]["racket_string_and_tension"]
     lines = {
-        r"\*\*Stock AB first: .*": (
-            f"**Stock AB first: about {stock['AB']['expected']} sets for the next three months,"
-            f" then {stock['second']['name']} with about {stock['second']['expected']}.**"
-            " The business still leans on its regulars: in 2026,"
-            f" {latest['busiest_count']} of {latest['customers']} customers brought"
-            f" {latest['busiest']} of jobs."
+        r"\*\*\d+ of my \d+ customers .*": (
+            f"**{own['count']} of my {own['total']} customers have used a mix of racket, string and"
+            " tension that nobody else has.** For stock, AB comes first, with about"
+            f" {stock['AB']['expected']} sets for the next three months, then"
+            f" {stock['second']['name']} with about {stock['second']['expected']}."
         ),
         r"The data is \d+ jobs from \d+ customers, .*?\.": (
             f"The data is {data['jobs']} jobs from {data['customers']} customers,"
@@ -271,7 +261,7 @@ def build(results_folder: Path, report_folder: Path, readme_chart: Path) -> dict
     }
     changed = [
         name
-        for name in QUESTIONS
+        for name in SECTIONS
         if not (results[name]["holds"] and results[name]["holds_without_busiest_customer"])
     ]
     if changed:
@@ -293,8 +283,8 @@ def build(results_folder: Path, report_folder: Path, readme_chart: Path) -> dict
     for name, (draw, question) in CHARTS.items():
         charts.save(draw, results[question], name, folder)
         (folder / f"_{name}.qmd").write_text(picture(name, alts[name]), encoding="utf-8")
-    charts.save_social_card(results["stock"], folder / "social-card.png")
-    charts.save_readme_chart(results["stock"], readme_chart)
+    charts.save_social_card(results["players"], folder / "social-card.png")
+    charts.save_readme_chart(results["players"], readme_chart)
     # Quarto reads this file by name. JSON is valid YAML.
     values = report_values(results)
     text = json.dumps(values, indent=2) + "\n"
@@ -306,7 +296,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Prepare the report's charts and numbers.")
     parser.add_argument("--results", type=Path, default=Path("results"))
     parser.add_argument("--report", type=Path, default=Path("report"))
-    parser.add_argument("--readme-chart", type=Path, default=Path("docs/stock-chart.svg"))
+    parser.add_argument("--readme-chart", type=Path, default=Path("docs/setups-chart.svg"))
     parser.add_argument("--readme", type=Path, default=Path("README.md"))
     args = parser.parse_args()
     try:

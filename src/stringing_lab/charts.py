@@ -62,46 +62,42 @@ def save_svg(figure: Figure, path: Path, transparent: bool) -> None:
 
 
 def save_readme_chart(result: dict, path: Path) -> None:
-    """The stock chart on white, so it is readable on GitHub's dark theme too."""
+    """The main chart on white, so it is readable on GitHub's dark theme too."""
     with plt.rc_context(STYLE):
-        save_svg(stock(result, phone=False), path, transparent=False)
+        save_svg(own_setups(result, phone=False), path, transparent=False)
+
+
+DETAILS = {
+    "racket": "Racket",
+    "racket_and_string": "Racket and string",
+    "racket_string_and_tension": "Racket, string\nand tension",
+}
 
 
 def save_social_card(result: dict, path: Path) -> None:
     """The picture shown when someone shares a link to the report: 1200 by 630 pixels."""
-    rows = [row for row in result["stock"]["strings"] if row["string"] != "Other"]
+    rows = result["customers_with_their_own"]
     fonts = {"font.family": ["Arial", "Liberation Sans", "DejaVu Sans"]}
     with plt.rc_context(STYLE | fonts):
         figure = plt.figure(figsize=(12, 6.3), facecolor="white")
-        title = "What should a badminton\nstringing business stock next?"
         band = plt.Rectangle((0, 0.62), 1, 0.38, color=HEADER, transform=figure.transFigure)
         figure.add_artist(band)
-        figure.text(
-            0.06,
-            0.81,
-            title,
-            fontsize=40,
-            weight="bold",
-            va="center",
-            color="white",
-            linespacing=1.15,
-        )
-        subtitle = "Sets of string to expect using in the next three months"
+        title = "Nearly every badminton player\nhas their own setup"
+        look = {"fontsize": 40, "weight": "bold", "va": "center", "linespacing": 1.15}
+        figure.text(0.06, 0.81, title, color="white", **look)
+        subtitle = "Customers with a combination that no other customer has used"
         figure.text(0.06, 0.565, subtitle, fontsize=19, color=SOFT, va="top")
-        axes = figure.add_axes((0.15, 0.12, 0.79, 0.36))
-        for position, row in enumerate(rows):
-            color = STRING_COLORS.get(row["string"], CONTEXT)
-            axes.barh(position, row["expected_sets"], height=0.62, color=color)
+        axes = figure.add_axes((0.24, 0.12, 0.70, 0.36))
+        for position, (name, row) in enumerate(rows.items()):
+            color = ACCENT if name == "racket_string_and_tension" else CONTEXT
+            axes.barh(position, row["rate"] * 100, height=0.62, color=color)
+            label = f"{row['rate'] * 100:.0f}%"
             axes.text(
-                row["expected_sets"] + 0.25,
-                position,
-                row["expected_sets"],
-                va="center",
-                fontsize=19,
-                weight="bold",
+                row["rate"] * 100 + 1, position, label, va="center", fontsize=19, weight="bold"
             )
-        horizontal_axis(axes, [row["string"] for row in rows])
-        axes.tick_params(axis="y", labelsize=19)
+        horizontal_axis(axes, [DETAILS[name] for name in rows])
+        axes.tick_params(axis="y", labelsize=17)
+        axes.set_xlim(0, 108)
         axes.set_xticks([])
         figure.text(0.06, 0.04, "Brandon Lee  |  Stringing Lab", fontsize=16, color=SOFT)
         figure.savefig(path, dpi=100)
@@ -120,6 +116,40 @@ def horizontal_axis(axes: Axes, names: list[str]) -> None:
     axes.set_xlim(left=0)
     axes.spines["bottom"].set_visible(False)
     axes.set_axisbelow(True)
+
+
+def own_setups(result: dict, phone: bool) -> Figure:
+    """The share of customers with a combination nobody else has, one detail at a time."""
+    rows = result["customers_with_their_own"]
+    figure, axes = new_figure(phone, 230)
+    for position, (name, row) in enumerate(rows.items()):
+        color = ACCENT if name == "racket_string_and_tension" else CONTEXT
+        axes.barh(position, row["rate"] * 100, height=0.55, color=color)
+        label = f"{row['rate'] * 100:.0f}%"
+        axes.text(row["rate"] * 100 + 1.5, position, label, va="center", weight="bold")
+    names = [DETAILS[name].replace(" and string", "\nand string") for name in rows]
+    horizontal_axis(axes, names)
+    axes.set_xlim(0, 116 if phone else 108)
+    axes.set_xticks([])
+    return figure
+
+
+def tensions(result: dict, phone: bool) -> Figure:
+    """How many customers have used each tension."""
+    rows = result["tensions"]
+    figure, axes = new_figure(phone, 270)
+    top = max(row["customers"] for row in rows)
+    common = sorted(row["customers"] for row in rows)[-3:]
+    for position, row in enumerate(rows):
+        color = ACCENT if row["customers"] in common else CONTEXT
+        axes.bar(position, row["customers"], width=0.55, color=color)
+        axes.text(
+            position, row["customers"] + top * 0.02, row["customers"], ha="center", weight="bold"
+        )
+    axes.set_xticks(range(len(rows)), [f"{row['pounds']:g} lb" for row in rows])
+    axes.set_ylim(0, top * 1.12)
+    axes.set_yticks([])
+    return figure
 
 
 def stock(result: dict, phone: bool) -> Figure:
@@ -142,63 +172,6 @@ def stock(result: dict, phone: bool) -> Figure:
     axes.set_xticks(range(0, end + 1, 10))
     axes.grid(axis="x", color=GRID, linewidth=0.75)
     axes.set_xlabel("Sets of string", loc="left")
-    return figure
-
-
-def jobs_over_time(result: dict, phone: bool) -> Figure:
-    """Jobs per half-year, with the first low half picked out."""
-    rows = result["half_years"]
-    figure, axes = new_figure(phone, 320)
-    names = [row["half_year"] for row in rows]
-    top = max(row["jobs"] for row in rows) * 1.12
-    for position, row in enumerate(rows):
-        color = ACCENT if row["half_year"] == "2024 H2" else CONTEXT
-        axes.bar(position, row["jobs"], width=0.5, color=color)
-        axes.text(position, row["jobs"] + top * 0.015, row["jobs"], ha="center", weight="bold")
-    halves = {"H1": "Jan–Jun", "H2": "Jul–Dec"}
-    ticks = []
-    for name in names:
-        year, half = name.split()
-        ticks.append(f"{halves[half]}\n{year}")
-    axes.set_xticks(range(len(rows)), ticks, fontsize=8 if phone else None)
-    axes.set_xlim(-0.5, len(rows) - 0.5)
-    axes.set_ylim(0, top)
-    axes.set_yticks([])
-    return figure
-
-
-def dependence(result: dict, phone: bool) -> Figure:
-    """The share of jobs from the busiest customers, measured two ways."""
-    years = [str(row["year"]) for row in result["years"]]
-    figure, axes = new_figure(phone, 320)
-    lines = [
-        ("top_10_share", "Top 10\ncustomers", CONTEXT, -1),
-        ("busiest_30_percent_share", "Busiest\n30%", ACCENT, 1),
-    ]
-    for key, name, color, side in lines:
-        values = [row[key] * 100 for row in result["years"]]
-        axes.plot(years, values, "o-", color=color, linewidth=2, markersize=8)
-        for position, value in enumerate(values):
-            if position == 0 and side < 0:
-                continue  # both lines start at the same point
-            offset = 10 if side > 0 else -21
-            axes.annotate(
-                f"{value:.0f}%",
-                (position, value),
-                (0, offset),
-                textcoords="offset points",
-                ha="center",
-                weight="bold",
-                bbox={"facecolor": "white", "edgecolor": "none", "pad": 1},
-            )
-        axes.annotate(
-            name, (len(years) - 1, values[-1]), (22, 0), textcoords="offset points", va="center"
-        )
-    axes.set_ylim(0, 100)
-    axes.set_yticks([0, 50, 100], ["0%", "50%", "100%"], color=SOFT)
-    axes.set_xlim(-0.25, len(years) - 1 + (0.95 if phone else 0.45))
-    axes.grid(axis="y", color=GRID, linewidth=0.75)
-    axes.set_axisbelow(True)
     return figure
 
 
