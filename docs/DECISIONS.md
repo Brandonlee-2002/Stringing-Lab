@@ -94,14 +94,23 @@ Each entry gives the choice, the alternative, why, and what would change our min
 - **Cost:** one 93 KB file.
 - **Would change our mind:** needing several more fonts.
 
-## One command publishes a new spreadsheet, after a yes
+## One command publishes a new spreadsheet
 
 - **Alternatives:** publish whenever the file changes, or have GitHub build from the spreadsheet.
-- **Why:** the spreadsheet holds real names, so the work has to happen on Brandon's computer. Publishing can't be fully undone, so the command shows what will change and waits for a `y`.
+- **Why:** the spreadsheet holds real names, so the work has to happen on Brandon's computer. Publishing can't be fully undone, so the command shows what will change and waits for a `y`. Brandon can turn that question off, as the next entry explains.
 - **Detail:** numbers update themselves, but sentences don't. `wording.py` lists the claims typed in the report, and the build stops when one is no longer true.
 - **Detail:** any number of new jobs can be published. The first version waited for 5 customers with new jobs, because comparing two versions of the site can hint at what one person had strung. Brandon chose to accept that, since no name is ever published and each version still shows only groups of 5 or more.
 - **Cost:** a changed finding needs someone to rewrite a sentence before the site can update.
-- **Would change our mind:** updating so often that the question becomes a habit, not a check.
+- **Would change our mind:** never wanting to look before publishing.
+
+## Saving the spreadsheet can publish it without asking
+
+- **Alternative:** always wait for a `y`.
+- **Why:** Brandon asked for updates that need no steps. macOS watches the file with its own tool, launchd, so there is no program to leave open and no new dependency.
+- **Cost:** a believable mistake in the spreadsheet can go live before anyone looks, and old versions stay in the git history.
+- **Detail:** it works in its own copy of the repo. An update switches branches, and doing that in the main folder once undid an edit that was in progress.
+- **Detail:** every other check still stops an update. A string name containing any part of a customer's name also stops it, because nobody will be there to notice one.
+- **Would change our mind:** a mistake going live that a person would have caught.
 
 ## Unfinished periods are left out of comparisons
 

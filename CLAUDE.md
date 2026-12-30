@@ -56,6 +56,7 @@ src/stringing_lab/
   report.py   writes the charts and numbers the pages use
   wording.py  checks that typed sentences are still true
   update.py   publishes a new spreadsheet
+  auto.py     runs the update when the spreadsheet is saved
 results/      grouped results as JSON, safe to publish, committed
 report/       Quarto pages that read only from results/
 tests/        mirrors src/
@@ -73,6 +74,7 @@ The report reads `results/`, never the database, so CI can build it without priv
 - `make analyze`: write `results/` from the database
 - `make report`: build the site from `results/` into `report/_site/`. Needs Quarto
 - `make update`: do all of the above for a new spreadsheet, then publish it after Brandon types `y`
+- `make auto-on` / `make auto-off`: publish without asking whenever the CSV is saved. While on, saving the CSV changes the live site
 
 ## Analysis rules
 

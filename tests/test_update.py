@@ -92,3 +92,17 @@ def test_the_pull_request_link_is_found_among_other_lines():
     assert update.first_link(output) == link
     with pytest.raises(update.Stop, match="link"):
         update.first_link("hint: nothing here")
+
+
+def test_a_string_containing_part_of_a_name_is_caught():
+    names = ["Zedd Example", "Bo Sample"]
+    assert update.strings_like_names({"AB for zedd", "BG80 P", "Ti"}, names) == 1
+    assert update.strings_like_names({"AB", "BG65Ti"}, names) == 0
+
+
+def test_two_updates_cannot_run_at_once(tmp_path, monkeypatch):
+    monkeypatch.setattr(update, "LOCK", tmp_path / "lock")
+    with update.only_one_update():
+        with pytest.raises(update.Stop, match="already running"):
+            with update.only_one_update():
+                pass
