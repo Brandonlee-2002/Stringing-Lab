@@ -1,7 +1,7 @@
 PYTHON ?= python3.12
 BIN := .venv/bin
 
-.PHONY: setup check import analyze report update
+.PHONY: setup check import analyze report update auto-on auto-off
 
 setup:
 	$(PYTHON) -m venv .venv
@@ -24,3 +24,9 @@ report:
 
 update:
 	@$(BIN)/python -m stringing_lab.update
+
+auto-on:
+	@$(BIN)/python -m stringing_lab.auto on
+
+auto-off:
+	@$(BIN)/python -m stringing_lab.auto off

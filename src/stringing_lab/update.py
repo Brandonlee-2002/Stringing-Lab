@@ -1,18 +1,21 @@
 """Publishes a new spreadsheet to the live site. Run with `make update`.
 
-Everything is checked on this computer first. Nothing goes online until the person running
-it types y. Messages never include a customer's name.
+Everything is checked on this computer first, then the person running it types y. After
+`make auto-on`, auto.py runs the same steps without asking. Messages never include a
+customer's name.
 """
 
+import fcntl
 import json
 import re
 import sqlite3
 import subprocess
 import sys
+import tempfile
 import time
 import urllib.request
 from collections.abc import Callable
-from contextlib import closing
+from contextlib import closing, contextmanager
 from datetime import date, datetime
 from pathlib import Path
 
@@ -23,9 +26,11 @@ from stringing_lab.report import RESULT_FILES, long_date, report_values
 
 CSV = Path("data/stringing-data.csv")
 DATABASE = Path("data/stringing.db")
+LOCK = Path(tempfile.gettempdir()) / "stringing-lab-update.lock"  # shared by every copy
 RESULTS = Path("results")
 PUBLISHED = ["results", "README.md", "docs/stock-chart.svg"]  # all that an update may change
 SITE = "https://brandonlee-2002.github.io/Stringing-Lab/"
+NO_CHANGE = "The site already matches this spreadsheet. Nothing to publish."
 
 
 class Stop(Exception):
@@ -90,6 +95,12 @@ def count_names(names: list[str], text: str) -> int:
     )
 
 
+def strings_like_names(strings: set[str], names: list[str]) -> int:
+    """How many string names contain a word from a customer's name, such as "AB for Sam"."""
+    words = {word.lower() for name in names for word in re.findall(r"\w{3,}", name)}
+    return sum(any(word.lower() in words for word in re.findall(r"\w+", s)) for s in strings)
+
+
 def summary(before: dict[str, dict], after: dict[str, dict]) -> str:
     """The main numbers on the site, before and after."""
     old, new = report_values(before), report_values(after)
@@ -150,10 +161,10 @@ def prepare() -> str:
         problems = data_problems(conn, before["business_change"], date.today())
         names = queries.customer_names(conn)
     text = "".join(path.read_text() for path in RESULTS.glob("*.json"))
-    found = count_names(names, text)
+    found = count_names(names, text) + strings_like_names(string_names(read_results()), names)
     if found:
         problems.append(
-            f"{found} customer name(s) appear in results/. Look for a name typed in the"
+            f"{found} possible customer name(s) appear in results/. Look for a name typed in the"
             " String column."
         )
     if problems:
@@ -192,12 +203,29 @@ def first_link(output: str) -> str:
     raise Stop("GitHub didn't return a link to the pull request. Look for it on GitHub.")
 
 
-def publish() -> None:
-    now = datetime.now()
+def publish() -> str:
+    """Put the prepared results online. Returns the date the live site now reaches."""
     last = long_date(read_results()["business_change"]["last_date"])
-    branch = f"update-data-{now:%Y%m%d-%H%M%S}"
-    title = f"Update the report with data through {last}"
+    branch = f"update-data-{datetime.now():%Y%m%d-%H%M%S}"
     run("git", "switch", "-c", branch)
+    try:
+        merge_update(branch, f"Update the report with data through {last}")
+    finally:
+        undo_local_changes()
+        run("git", "switch", "main")
+
+    print("Merged. Waiting for the live site...")
+    run("git", "pull", "--ff-only")
+    wait_for_run(run("git", "rev-parse", "HEAD"))
+    wait_for(
+        lambda: "yes" if live_page_has(f"Data through {last}") else "",
+        f"The update was published, but {SITE} doesn't show it yet. Check it in a few minutes.",
+    )
+    return last
+
+
+def merge_update(branch: str, title: str) -> None:
+    """Commit the results, open a pull request, and merge it once GitHub's checks pass."""
     run("git", "add", "--", *PUBLISHED)
     run("git", "commit", "-m", title, "-m", "Written by `make update` from a new spreadsheet.")
     commit = run("git", "rev-parse", "HEAD")
@@ -213,16 +241,6 @@ def publish() -> None:
         waiting = f"The update was not merged. It is waiting at {link}"
         raise Stop(f"{error}\n{waiting}".strip()) from None
 
-    print("Merged. Waiting for the live site...")
-    run("git", "switch", "main")
-    run("git", "pull", "--ff-only")
-    wait_for_run(run("git", "rev-parse", "HEAD"))
-    wait_for(
-        lambda: "yes" if live_page_has(f"Data through {last}") else "",
-        f"The update was published, but {SITE} doesn't show it yet. Check it in a few minutes.",
-    )
-    print(f"Done. {SITE} now shows data through {last}.")
-
 
 def confirmed() -> bool:
     try:
@@ -231,30 +249,47 @@ def confirmed() -> bool:
         return False
 
 
-def tidy_up() -> None:
-    """Return to a clean main. Safe because check_repo found nothing uncommitted."""
+def undo_local_changes() -> None:
+    """Put the published files back. Safe because check_repo found nothing uncommitted."""
     run("git", "restore", "--staged", "--worktree", "--", *PUBLISHED)
-    if run("git", "branch", "--show-current") != "main":
-        run("git", "switch", "main")
+
+
+@contextmanager
+def only_one_update():
+    """Two updates at once would switch branches under each other."""
+    with LOCK.open("w") as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            raise Stop("Another update is already running. Wait for it to finish.") from None
+        yield
+
+
+def update(may_publish: Callable[[], bool]) -> str:
+    """Prepare the new site, ask if it may be published, and say how it ended."""
+    with only_one_update():
+        check_repo()
+        approved = False
+        try:
+            changes = prepare()
+            if not changes:
+                return NO_CHANGE
+            print(f"\nWhat will change:\n{changes}")
+            print("\nTo look first, open report/_site/index.html")
+            approved = may_publish()
+            if not approved:
+                return "Nothing was published."
+        finally:
+            if not approved:
+                undo_local_changes()
+        # Nothing is undone after the merge, so work started meanwhile is left alone.
+        return f"Done. {SITE} now shows data through {publish()}."
 
 
 def main() -> int:
     sys.stdout.reconfigure(line_buffering=True)  # keep messages in order when saved to a file
     try:
-        check_repo()
-        try:
-            changes = prepare()
-            if not changes:
-                print("The site already matches this spreadsheet. Nothing to publish.")
-                return 0
-            print(f"\nWhat will change:\n{changes}")
-            print("\nTo look first, open report/_site/index.html")
-            if confirmed():
-                publish()
-            else:
-                print("Nothing was published.")
-        finally:
-            tidy_up()
+        print(update(confirmed))
     except Stop as reason:
         print(f"\nStopped. {reason}", file=sys.stderr)
         return 1

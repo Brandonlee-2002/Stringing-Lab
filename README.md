@@ -49,6 +49,13 @@ Save the new spreadsheet export over `data/stringing-data.csv`, then run `make u
 3. shows what would change and asks before publishing
 4. opens a pull request, merges it once the checks pass, and confirms the live site shows the new data
 
+### Automatic updates (Mac only)
+
+- `make auto-on`: from now on, saving a new `data/stringing-data.csv` publishes it without asking, as long as every check passes. A notification says how it went.
+- `make auto-off`: stop doing that.
+
+It works in its own copy of this repo, in `data/publisher/`, so it never touches files you are editing. If the Mac was off, or an update stopped, it tries again at the next login or save. The full messages are in `data/update.log`.
+
 ## Where things are
 
 - `src/stringing_lab/importer/`: reads the CSV and applies the correction rules
@@ -56,6 +63,7 @@ Save the new spreadsheet export over `data/stringing-data.csv`, then run `make u
 - `src/stringing_lab/analysis/`: one module per question
 - `src/stringing_lab/wording.py`: checks that the sentences in the report are still true
 - `src/stringing_lab/update.py`: publishes a new spreadsheet
+- `src/stringing_lab/auto.py`: runs that update whenever the spreadsheet is saved
 - `results/`: the answers
 - `report/`: the report pages
 - `docs/DECISIONS.md`: why it is built this way
